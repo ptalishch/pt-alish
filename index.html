@@ -318,6 +318,7 @@ footer a{text-decoration:none}
         <div class="full"><label>Fitness goal</label>
           <div class="seg">
             <label><input type="radio" name="c-goal" id="g-bm" value="build" checked> Build muscle</label>
+            <label><input type="radio" name="c-goal" id="g-bs" value="strength"> Build strength</label>
             <label><input type="radio" name="c-goal" id="g-lf" value="lose"> Lose fat</label>
             <label><input type="radio" name="c-goal" id="g-mw" value="keep"> Maintain weight</label>
           </div>
@@ -476,7 +477,7 @@ cd.addEventListener('click', e => { if (e.target === cd) cd.close(); });
 const cf = document.getElementById('calc');
 const num = id => parseFloat(document.getElementById(id).value.replace(',', '.'));
 const rules = [['c-age','e-age',16,80,'Enter an age between 16 and 80.'],['c-h','e-h',130,220,'Enter a height between 130 and 220 cm.'],['c-w','e-w',35,250,'Enter a weight between 35 and 250 kg.']];
-const goals = {build:{f:1.10,p:1.8,t:'Build muscle',d:'about 10% above maintenance for steady, lean gains'},lose:{f:0.80,p:2.0,t:'Lose fat',d:'about 20% below maintenance for steady fat loss'},keep:{f:1,p:1.6,t:'Maintain weight',d:'your estimated maintenance calories'}};
+const goals = {build:{f:1.10,p:1.8,t:'Build muscle',d:'about 10% above maintenance for steady, lean gains'},strength:{f:1.05,p:1.8,t:'Build strength',d:'about 5% above maintenance to fuel heavy training and recovery'},lose:{f:0.80,p:2.0,t:'Lose fat',d:'about 20% below maintenance for steady fat loss'},keep:{f:1,p:1.6,t:'Maintain weight',d:'your estimated maintenance calories'}};
 cf.addEventListener('submit', e => {
   e.preventDefault();
   let ok = true, first = null;
