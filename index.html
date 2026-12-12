@@ -255,13 +255,12 @@ input[aria-invalid=true]{border-color:#c4161c;outline:1px solid #c4161c}
 @media(max-width:1020px){.links a{border-radius:0;padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){.links a{transition:none}}
 
-/* WhatsApp green on every WhatsApp button */
-:root{--wa:#7BE8A4;--wa-h:#5FDE8E;--wa-ink:#06281a}
-.btn.wa,.btn.wa.ghost,.plan.main .btn.wa,.twm,.wa-big,#chat-send,#calc ~ * .wa-big,.way.main,#fab{background:var(--wa);color:var(--wa-ink);border-color:var(--wa)}
-.btn.wa:hover,.twm:hover,.wa-big:hover,#chat-send:hover,.way.main:hover,#fab:hover{background:var(--wa-h);border-color:var(--wa-h);opacity:1}
-#fab{border-color:#fff}
-:root[data-theme=dark] .twm{border-color:var(--wa)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .twm{border-color:var(--wa)}}
+/* WhatsApp logo in green; buttons stay black and white */
+:root{--wa:#7BE8A4;--wa-d:#25D366}
+.btn.wa svg,.twm svg,#chat-send svg,#fab svg{fill:var(--wa)}
+.wa-big svg,.way.main svg{fill:var(--wa-d)}
+:root[data-theme=dark] .twm{border-color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .twm{border-color:#fff}}
 
 footer{padding:32px max(5vw,16px);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:14px;color:var(--mute)}
