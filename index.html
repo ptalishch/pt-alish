@@ -175,10 +175,18 @@ footer .wrap a+a{margin-left:20px}
 @media print{#fab,#chat{display:none}}
 
 /* calculator */
-.calc{background:color-mix(in srgb,var(--ink) 84%,var(--bg));color:var(--inv)}
+.calc{background:var(--ink);color:var(--inv)}
 .calc .lead{color:inherit;opacity:.75}
 .cgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:stretch}
-#calc{align-content:start}
+#calc{align-content:start;--cbox:light-dark(#2b2b2b,#e4e4e1);--cfld:light-dark(#3a3a3a,#f4f4f2);--ctxt:light-dark(#f4f4f2,#0b0b0b);background:var(--cbox);color:var(--ctxt)}
+#calc input:not([type=radio]),#calc select{background:var(--cfld);color:var(--ctxt);border-color:color-mix(in srgb,var(--ctxt) 25%,transparent)}
+#calc input::placeholder{color:color-mix(in srgb,var(--ctxt) 50%,transparent)}
+#calc input:focus,#calc select:focus{border-color:var(--ctxt);outline-color:var(--ctxt)}
+#calc .seg label{border-color:color-mix(in srgb,var(--ctxt) 25%,transparent)}
+#calc .seg label:has(input:checked){border-color:var(--ctxt);outline-color:var(--ctxt)}
+#calc .seg input{accent-color:var(--ctxt)}
+#calc .btn{background:var(--ctxt);color:var(--cbox);border-color:var(--ctxt)}
+#calc .err{color:#ff8a8a}
 .err{color:#c4161c;font-size:13px;min-height:0;margin-top:4px}
 .err:empty{display:none}
 input[aria-invalid=true]{border-color:#c4161c;outline:1px solid #c4161c}
