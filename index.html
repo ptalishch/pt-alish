@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT Alish</title>
+<meta name="claude:search" content="A single-page personal trainer website in black and white with a large black-and-white photo of a trainer coaching a client. Visitors read about the trainer and their certifications, browse services and training packages, and message the trainer on WhatsApp through a floating chat box with suggested questions. Minimal fitness landing page with navigation, pricing cards, a how-it-works section and contact options.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f2);--soft:light-dark(#f1f1ef,#161616);--line:light-dark(#dcdcd8,#2c2c2c);--mute:light-dark(#5a5a5a,#a5a5a2);--inv:light-dark(#ffffff,#0b0b0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-stretch:78%;font-weight:850;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(44px,7vw,88px)}
+h2{font-size:clamp(34px,4.6vw,52px)}
+h3{font-size:22px;font-stretch:90%;font-weight:750}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--ink);color:var(--inv);text-decoration:none;font-weight:700;font-size:16px;border:2px solid var(--ink);border-radius:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{opacity:.86}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:56ch}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:24px;min-height:68px;padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-stretch:75%;font-size:24px;text-decoration:none;white-space:nowrap}
+.logo img{width:48px;height:48px;border-radius:50%;flex:none}
+.links{display:flex;gap:22px;margin-inline-start:auto;overflow-x:auto}
+.links a{text-decoration:none;font-size:15px;white-space:nowrap;padding-block:10px}
+.links a:hover{text-decoration:underline;text-underline-offset:6px}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+#burger{display:none;width:44px;height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;padding:0;flex:none}
+#burger span{display:block;width:20px;height:2px;background:currentColor;margin:4px auto}
+@media(max-width:860px){
+nav{flex-wrap:wrap;gap:12px}
+nav .btn{margin-inline-start:auto}
+#burger{display:block}
+.links{display:none;order:3;flex-basis:100%;flex-direction:column;gap:0;margin:0;padding-bottom:8px}
+.links.open{display:flex}
+.links a{padding:14px 0;border-top:1px solid var(--line);font-size:17px}
+}
+@media(max-width:480px){nav .btn{padding:0 12px;font-size:0}nav .btn svg{margin:0;width:22px;height:22px}.logo{font-size:20px}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(32px,5vw,72px)}
+.hero p.lead{margin-block:24px 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:36px;font-size:15px;color:var(--mute)}
+.tags span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--ink);margin-right:8px;vertical-align:2px}
+.side{display:grid;gap:12px}
+.certs{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.cert{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid currentColor}
+.cert svg{width:42px;height:42px;flex:none}
+.cert b{display:block;font-size:16px;line-height:1.25;font-weight:750}
+.vc{display:inline-block;margin-top:6px;padding:0;background:none;border:0;color:inherit;font:600 14px Archivo,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#cert{border:0;padding:0;max-width:min(960px,94vw);background:#fff}
+#cert::backdrop{background:rgba(0,0,0,.75)}
+#cert img{display:block;width:100%;height:auto}
+#cert button{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:#0b0b0b;color:#fff;font-size:24px;cursor:pointer}
+.cert span{display:block;font-size:14px;opacity:.7;margin-top:2px}
+.art{margin:0;position:relative;background:var(--soft);aspect-ratio:4/3;width:100%;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;object-position:65% 40%;filter:grayscale(1)}
+.art figcaption{position:absolute;right:0;bottom:0;padding:4px 8px;font-size:13px;background:rgba(0,0,0,.55);color:#fff}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.art{aspect-ratio:4/3}}
+
+/* about */
+.about{background:var(--ink);color:var(--inv)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.about p{font-size:clamp(17px,1.5vw,19px);max-width:62ch}
+.me{width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;margin-top:32px;filter:grayscale(1)}
+.about p+p{margin-top:18px}
+.about .note{color:light-dark(#a5a5a2,#5a5a5a);margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid light-dark(#333,#ccc)}
+.facts div{padding:18px 16px 0 0}
+.facts b{display:block;font-size:clamp(26px,3vw,36px);font-stretch:78%;font-weight:850;line-height:1.1}
+.facts span{font-size:14px;opacity:.75}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* services */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(32px,4vw,56px)}
+.head .lead{max-width:44ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc{padding:32px 28px 36px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc svg{width:40px;height:40px;margin-bottom:28px}
+.svc p{color:var(--mute);margin-top:10px;font-size:16px}
+
+/* pricing */
+.pricing{background:var(--soft)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.plan{background:var(--bg);padding:32px 28px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.plan.main{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.plan.main .btn{background:var(--inv);color:var(--ink);border-color:var(--inv)}
+.plan .who{font-size:15px;opacity:.7;margin-top:6px}
+.price{font-size:40px;font-weight:850;font-stretch:78%;margin:28px 0 4px;line-height:1}
+.price small{font-size:15px;font-weight:500;font-stretch:100%;opacity:.7}
+.plan ul{list-style:none;padding:0;margin:24px 0 32px;flex:1}
+.plan li{padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:16px}
+.plan .btn{width:100%}
+.pricing .note{margin-top:20px}
+
+/* results */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-bottom:56px}
+.steps div{border-top:3px solid var(--ink);padding-top:18px}
+.steps p{color:var(--mute);margin-top:8px;font-size:16px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--inv)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px)}
+.contact .lead{color:inherit;opacity:.75;margin-top:20px}
+.info{margin-top:40px;display:grid;gap:22px}
+.info span{display:block;font-size:14px;opacity:.65}
+.info a,.info b{font-size:19px;font-weight:600}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);text-decoration:none;font-size:15px}
+.social svg{width:18px;height:18px}
+.contact .note{color:inherit;opacity:.6;margin-top:16px}
+form{background:var(--bg);color:var(--ink);padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:48px}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:2px solid var(--ink);outline-offset:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{margin:0;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);font-weight:500;cursor:pointer}
+.seg input{width:18px;min-height:0;height:18px;accent-color:var(--ink)}
+.seg label:has(input:checked){border-color:var(--ink);outline:1px solid var(--ink)}
+#sent{grid-column:1/-1;background:var(--soft);padding:14px 16px;font-size:15px}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+
+.btn svg{width:20px;height:20px;margin-right:10px;fill:currentColor}
+.loc{margin-top:28px;font-weight:600}
+.ways{display:grid;gap:12px;align-content:start}
+.way{display:flex;align-items:center;gap:18px;padding:22px 24px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);text-decoration:none;min-height:88px}
+.way svg{width:30px;height:30px;flex:none;fill:currentColor}
+.way[id] svg{fill:none}
+.way span{flex:1}
+.way b{display:block;font-size:20px}
+.way small{display:block;font-size:15px;opacity:.7;overflow-wrap:anywhere}
+.way em{font-style:normal;font-weight:700;font-size:15px;white-space:nowrap}
+.way:hover{border-color:currentColor}
+.way.main{background:var(--inv);color:var(--ink);border-color:var(--inv);padding-block:30px}
+.way.main b{font-size:26px}
+.way.main svg{width:40px;height:40px}
+footer .wrap a+a{margin-left:20px}
+#fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:30;width:62px;height:62px;border-radius:50%;border:2px solid var(--bg);background:var(--ink);color:var(--inv);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#fab svg{width:30px;height:30px;fill:currentColor}
+#chat{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:96px;z-index:30;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 120px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 48px rgba(0,0,0,.25)}
+#chat[hidden]{display:none}
+#chat header{position:static;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--ink);color:var(--inv);border:0}
+#chat header .av{width:40px;height:40px;border-radius:50%;background:var(--inv);color:var(--ink);display:grid;place-items:center;font-weight:900;font-stretch:75%;flex:none}
+#chat header b{display:block;font-size:16px}
+#chat header small{font-size:13px;opacity:.7}
+#chat-x{margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:inherit;font-size:26px;cursor:pointer}
+.cb{padding:16px;overflow-y:auto;display:grid;gap:14px;background:var(--soft)}
+.bub{background:var(--bg);padding:12px 14px;max-width:88%;font-size:15px;border:1px solid var(--line)}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+#chips button{min-height:40px;padding:0 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:500 14px Archivo,system-ui,sans-serif;cursor:pointer;border-radius:20px}
+#chips button:hover{background:var(--ink);color:var(--inv)}
+.cf{padding:12px;display:grid;gap:10px;border-top:1px solid var(--line)}
+.cf textarea{min-height:84px}
+.cf .btn{width:100%}
+.cf .note{text-align:center}
+@media(max-width:480px){#chat{right:16px;left:16px;width:auto;bottom:92px}}
+@media print{#fab,#chat{display:none}}
+
+footer{padding:32px max(5vw,16px);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:14px;color:var(--mute)}
+footer a{text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#home"><img src="data:image/jpeg;base64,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" alt="Alish Personal Trainer logo" width="48" height="48">PT ALISH</a>
+    <div class="links" id="menu">
+      <a href="#home">Home</a>
+      <a href="#about">About me</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn wa" data-msg="Hi Alish, I'd like to book a personal training session." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Book on WhatsApp</a>
+    <button id="burger" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="band" style="padding-top:0">
+  <div class="wrap hero">
+    <div>
+      <h1>Personal training in Copenhagen and online</h1>
+      <p class="lead">One-to-one coaching built around your goals, your schedule and your body. Get stronger, lose fat or build muscle with a plan that actually fits your life.</p>
+      <div class="cta">
+        <a class="btn wa" data-msg="Hi Alish, I'd like to book a personal training session." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Book a session on WhatsApp</a>
+        <a class="btn ghost" href="#pricing">See packages</a>
+      </div>
+      <div class="tags"><span>In person in Copenhagen</span><span>Online, anywhere</span><span>Training and nutrition</span></div>
+    </div>
+    <div class="side">
+      <figure class="art">
+        <img src="hero.jpg" alt="A personal trainer guiding a client through a barbell curl" width="880" height="562">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band about">
+  <div class="wrap">
+    <div>
+      <h2>Hi, I'm Alish</h2>
+    </div>
+    <div>
+      <p>I'm a personal trainer based in Copenhagen. I help busy people get fitter, stronger and more confident through simple, structured training and realistic nutrition habits.</p>
+      <p>Whether we train together in person or you follow my coaching online, every programme starts with you: your goals, your experience and the time you really have. No gimmicks, no extreme diets. Just consistent work, clear guidance and someone in your corner.</p>
+      <div class="facts">
+        <div><b>1:1</b><span>Personal coaching</span></div>
+        <div><b>2 ways</b><span>In person or online</span></div>
+        <div><b>CPH</b><span>Based in Copenhagen</span></div>
+      </div>
+      <div class="certs">
+        <div class="cert"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M24 3l5 4 6-1 2 6 6 3-2 6 3 5-5 4v6l-6 2-3 5-6-2-6 2-3-5-6-2v-6l-5-4 3-5-2-6 6-3 2-6 6 1z"/><path d="M17 24l5 5 9-10"/></svg><div><b>International certified personal trainer</b><span>Education at EQF Level 4</span><a class="vc" href="#about" title="Certificate coming soon">View certificate</a></div></div>
+        <div class="cert"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M24 3l5 4 6-1 2 6 6 3-2 6 3 5-5 4v6l-6 2-3 5-6-2-6 2-3-5-6-2v-6l-5-4 3-5-2-6 6-3 2-6 6 1z"/><path d="M17 24l5 5 9-10"/></svg><div><b>Certified by PTinstitute Denmark</b><span>Personal trainer certification</span></div></div>
+        <div class="cert"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M24 3l5 4 6-1 2 6 6 3-2 6 3 5-5 4v6l-6 2-3 5-6-2-6 2-3-5-6-2v-6l-5-4 3-5-2-6 6-3 2-6 6 1z"/><path d="M17 24l5 5 9-10"/></svg><div><b>Level 1 Certificate in Strength and Conditioning</b><span>IUSCA, September 2026</span><button type="button" class="vc" data-cert="cert-iusca.jpg" data-alt="IUSCA Level 1 Certificate in Strength and Conditioning awarded to Alish Chhetri">View certificate</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Services</h2>
+      <p class="lead">Everything you need to reach your goal, available in person in Copenhagen or online.</p>
+    </div>
+    <div class="grid" id="svcs"></div>
+  </div>
+</section>
+
+<section id="pricing" class="band pricing">
+  <div class="wrap">
+    <div class="head">
+      <h2>Packages</h2>
+      <p class="lead">Simple, affordable ways to start your fitness journey. Whether you want to build muscle, lose fat or improve your overall fitness, I'll help you get started. Not sure which package is right for you? Contact me on WhatsApp for a free consultation.</p>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="lead" style="margin-top:28px">All packages are designed around your individual goals, experience and fitness level. Get in touch to find the right starting point.</p>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>How it works</h2>
+      <p class="lead">From your first message to steady progress.</p>
+    </div>
+    <div class="steps" style="margin-bottom:0">
+      <div><h3>Message me</h3><p>Send a WhatsApp about your goals and availability.</p></div>
+      <div><h3>Consultation</h3><p>We talk through your goals, history and schedule.</p></div>
+      <div><h3>Your plan</h3><p>A training and nutrition plan built for you.</p></div>
+      <div><h3>Train and track</h3><p>Sessions, weekly check-ins and adjustments as you progress.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <div>
+      <h2>Book a session</h2>
+      <p class="lead">The quickest way to reach me is WhatsApp. Send a message about your goals and I'll reply personally to arrange your first session or a free consultation.</p>
+      <p class="loc">Copenhagen, Denmark and online</p>
+    </div>
+    <div class="ways">
+      <a class="way main wa" data-msg="Hi Alish, I'd like to book a personal training session." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span><b>WhatsApp</b><small>Fastest reply. Tap to start a chat with your message ready.</small></span>
+        <em>Chat now</em>
+      </a>
+      <a class="way" id="ig" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        <span><b>Instagram</b><small id="ig-h"></small></span>
+        <em>Follow</em>
+      </a>
+      <a class="way" id="mail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>
+        <span><b>Email</b><small id="mail-t"></small></span>
+        <em>Write</em>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PT Alish · Personal training in Copenhagen and online</span>
+    <a class="wa" data-msg="Hi Alish, I have a question about personal training." target="_blank" rel="noopener">WhatsApp</a><a href="#home">Back to top</a>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol></svg>
+
+<dialog id="cert" aria-label="Certificate"><img id="cert-img" alt=""><button type="button" id="cert-x" aria-label="Close certificate">×</button></dialog>
+<button id="fab" type="button" aria-label="Chat with PT Alish on WhatsApp" aria-controls="chat" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></button>
+<div id="chat" role="dialog" aria-label="Chat with PT Alish" hidden>
+  <header><span class="av">PA</span><div><b>PT Alish</b><small>Replies personally on WhatsApp</small></div><button id="chat-x" type="button" aria-label="Close chat">×</button></header>
+  <div class="cb">
+    <p class="bub">Hi! I'm Alish. Ask me anything about personal training, prices, workout plans, nutrition or coaching. Pick a question or write your own, then send it on WhatsApp.</p>
+    <div id="chips"></div>
+  </div>
+  <div class="cf">
+    <label for="chat-msg" class="note" style="text-align:left;margin:0">Your message</label>
+    <textarea id="chat-msg" placeholder="Type your question…"></textarea>
+    <a class="btn wa-send" id="chat-send" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Send via WhatsApp</a>
+    <p class="note">Opens WhatsApp with your message ready to send.</p>
+  </div>
+</div>
+
+<script>
+{
+const ic = {
+  pt:'<path d="M4 16h4M32 16h4M8 10h4v12H8zM28 10h4v12h-4zM12 16h16" />',
+  plan:'<rect x="7" y="4" width="26" height="32"/><path d="M13 13h14M13 20h14M13 27h8"/>',
+  food:'<path d="M20 36c-8 0-12-7-12-14 0-6 4-10 8-10 2 0 3 1 4 1s2-1 4-1c4 0 8 4 8 10 0 7-4 14-12 14zM20 13c0-4 2-8 6-9"/>',
+  muscle:'<path d="M6 30c4-8 8-12 12-12l2-10h6l-2 8c6 0 10 6 10 14z"/>',
+  fat:'<path d="M20 4c6 8 12 14 12 21a12 12 0 0 1-24 0c0-7 6-13 12-21z"/>',
+  coach:'<circle cx="20" cy="12" r="6"/><path d="M8 36c0-7 5-12 12-12s12 5 12 12"/>'
+};
+const svcs = [
+  ['pt','Personal training','One-to-one sessions in Copenhagen with coaching on technique, intensity and progression.'],
+  ['plan','Customised workout plans','A programme written for your goal, level and equipment, at the gym or at home.'],
+  ['food','Nutrition guidance','Practical eating habits and simple targets that support your training, without strict diets.'],
+  ['muscle','Muscle building','Structured strength training to add lean muscle and get measurably stronger.'],
+  ['fat','Fat loss','Training and nutrition combined to lose fat steadily and keep it off.'],
+  ['coach','Fitness coaching','Online check-ins, accountability and plan updates wherever you are.']
+];
+document.getElementById('svcs').innerHTML = svcs.map(([i,t,d]) =>
+  `<div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const plans = [
+  ['Single session','Perfect for beginners or anyone wanting to try personal training.',['One 60-minute personal training session','In-person training in Copenhagen','Movement and goal assessment','Personalised training recommendations'],'250','DKK',false],
+  ['10-session package','For those ready to build consistency and make progress.',['Ten 60-minute personal training sessions','Personalised workout plan','Basic nutrition guidance','Progress tracking and check-ins','Individual coaching and support'],'2,200','DKK',true],
+  ['Online coaching','Personalised fitness coaching wherever you are.',['Individual training programme','Weekly progress check-ins','Nutrition guidance','WhatsApp support','Monthly programme adjustments'],'599','DKK / month',false]
+];
+document.getElementById('plans').innerHTML = plans.map(([t,w,li,pr,u,m]) =>
+  `<div class="plan${m?' main':''}"><h3>${t}</h3><p class="who">${w}</p><p class="price">${pr} <small>${u}</small></p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn wa${m?'':' ghost'}" data-msg="Hi Alish, I'm interested in the ${t} package. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>`).join('');
+
+
+const WA = '4571611301';          // WhatsApp number, country code first, digits only
+const IG = 'ptalsh.ch';           // Instagram handle
+const MAIL = 'ptalishch@gmail.com';
+const wa = m => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+document.querySelectorAll('a.wa').forEach(a => a.href = wa(a.dataset.msg));
+const ig = document.getElementById('ig'); ig.href = `https://www.instagram.com/${IG}/`; document.getElementById('ig-h').textContent = '@' + IG;
+const ml = document.getElementById('mail'); ml.href = `mailto:${MAIL}?subject=${encodeURIComponent('Personal training enquiry')}`; document.getElementById('mail-t').textContent = MAIL;
+
+const bg = document.getElementById('burger'), menu = document.getElementById('menu');
+const setMenu = v => { menu.classList.toggle('open', v); bg.setAttribute('aria-expanded', v); bg.setAttribute('aria-label', v ? 'Close menu' : 'Open menu'); };
+bg.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+
+const cd = document.getElementById('cert'), ci = document.getElementById('cert-img');
+document.addEventListener('click', e => { const b = e.target.closest('button[data-cert]'); if (!b) return; ci.src = b.dataset.cert; ci.alt = b.dataset.alt; cd.showModal(); });
+document.getElementById('cert-x').addEventListener('click', () => cd.close());
+cd.addEventListener('click', e => { if (e.target === cd) cd.close(); });
+
+// chat
+const fab = document.getElementById('fab'), box = document.getElementById('chat'), txt = document.getElementById('chat-msg'), send = document.getElementById('chat-send');
+const sugg = [
+  ['Book a session',"Hi Alish, I'd like to book a personal training session. When are you available?"],
+  ['Prices',"Hi Alish, could you tell me your prices for personal training and the packages?"],
+  ['Workout plan',"Hi Alish, I'm interested in a customised workout plan. How does it work?"],
+  ['Nutrition',"Hi Alish, I'd like some nutrition guidance alongside my training."],
+  ['Online coaching',"Hi Alish, how does your online coaching work?"],
+  ['Fat loss or muscle',"Hi Alish, my goal is to lose fat and build muscle. Can you help?"]
+];
+document.getElementById('chips').innerHTML = sugg.map(([l],i) => `<button type="button" data-i="${i}">${l}</button>`).join('');
+const sync = () => { const m = txt.value.trim(); send.href = wa(m || 'Hi Alish, I have a question about personal training.'); };
+const open = v => { box.hidden = !v; fab.setAttribute('aria-expanded', v); if (v) txt.focus(); else fab.focus(); };
+fab.addEventListener('click', () => open(box.hidden));
+document.getElementById('chat-x').addEventListener('click', () => open(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) open(false); });
+document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; txt.value = sugg[b.dataset.i][1]; sync(); txt.focus(); });
+txt.addEventListener('input', sync);
+sync();
+}
+</script>
+</body>
+</html>
