@@ -443,3 +443,15 @@ img,svg{max-width:100%}
 }
 @media(max-width:767px) and (prefers-reduced-motion:reduce){.jforms>.jform,.jforms>.jform.open,.jpop-bg{transition:none}}
 .fmsg .fnote{display:block;margin-top:6px;font-size:13px;font-weight:500;line-height:1.45;opacity:.75}
+/* suggestion: credit preference + thank-you */
+.credit{border:0;margin:2px 0 0;padding:0;display:grid;gap:8px;min-width:0}
+.credit legend{padding:0;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.credit legend em{font-style:normal;font-weight:500;color:var(--mute);text-transform:none;letter-spacing:0}
+.copt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #3a3a3a;border-radius:10px;background:#0b0b0b;cursor:pointer;min-height:44px;box-sizing:border-box}
+.copt input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:#fff}
+.copt span{font-size:13.5px;line-height:1.45;color:#cfcfcc}
+.copt b{display:block;color:#fff;font-size:14px}
+.copt:has(input:checked){border-color:#fff;box-shadow:0 0 0 1px #fff}
+.fmsg.thanks strong{display:block;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.fmsg.thanks span{display:block;font-weight:500;font-size:14px;line-height:1.5}
+.jf-more[open]~.small,.jf-more[open]+.small{margin-top:6px}

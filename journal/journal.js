@@ -180,12 +180,21 @@
       const body = new FormData();
       body.append('topic', topic); body.append('details', sg.details.value.trim()); body.append('name', sg.name.value.trim());
       if (email) { body.append('email', email); body.append('_replyto', email); }
-      body.append('_subject', 'Fitness Journal article idea: ' + topic.slice(0, 80));
+      const cr = (sg.querySelector('input[name=credit]:checked') || {}).value, nm = sg.name.value.trim();
+      const credited = cr === 'credit';
+      body.append('credit_preference', credited ? (nm ? 'Happy to be credited as: ' + nm : 'Happy to be credited (no name given)') : (cr === 'anonymous' ? 'Anonymous (chosen)' : 'Anonymous (no choice made)'));
+      body.append('_subject', 'Fitness Journal article idea: ' + topic.slice(0, 80) + (credited && nm ? ' (credit: ' + nm + ')' : ' (anonymous)'));
       body.append('_gotcha', '');
       try {
         const r = await fetch('https://formspree.io/f/' + fs, { method: 'POST', body, headers: { Accept: 'application/json' } });
         const j = await r.json().catch(() => ({}));
-        if (r.ok) { sg.reset(); say(sgMsg, 'Thank you! Your idea has been sent. Keep an eye on the Journal, it might be the next article.', true); }
+        if (r.ok) {
+          sg.reset(); say(sgMsg, '', true);
+          [['strong', 'Thank you for your suggestion!'], ['span', 'Your article idea has been successfully submitted.'],
+           ['span', 'I\'ll review your suggestion and, if selected, aim to publish your preferred article within 24–48 hours.'],
+           ['span', 'Thank you for helping make the PT Alish Fitness Journal better!']].forEach(([t, x]) => { const e = document.createElement(t); e.textContent = x; sgMsg.appendChild(e); });
+          sgMsg.classList.add('thanks');
+        }
         else say(sgMsg, (j.errors && j.errors[0] && j.errors[0].message) || 'Something went wrong. Please try again in a moment.');
       } catch (err) { say(sgMsg, 'Could not connect. Please check your internet connection and try again.'); }
       busy(sg, false, 'Submit your idea');
