@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke="#f4f4f2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="1600" height="900" fill="#0b0b0b" stroke="none"/>
+<path d="M300 650c0-140 80-260 200-300M700 650c0-140-80-260-200-300" stroke-width="10"/>
+<circle cx="500" cy="250" r="70" stroke-width="10"/>
+<path d="M440 380c-40 60-40 160 0 220M560 380c40 60 40 160 0 220" stroke-width="6" opacity=".55" stroke-dasharray="12 14"/>
+<path d="M760 450h140M860 410l40 40-40 40" stroke-width="8"/>
+<path d="M1000 650c0-120 60-230 160-270 60 10 90 10 100 0 100 40 160 150 160 270" stroke-width="10"/>
+<circle cx="1210" cy="250" r="70" stroke-width="10"/>
+<path d="M1080 420c30 30 70 40 130 40s100-10 130-40M1120 520h180" stroke-width="7"/>
+<text x="800" y="790" text-anchor="middle" fill="#f4f4f2" stroke="none" font-family="Archivo,system-ui,sans-serif" font-size="34" font-weight="800" letter-spacing="8">MORE MUSCLE · LESS FAT</text>
+</svg>

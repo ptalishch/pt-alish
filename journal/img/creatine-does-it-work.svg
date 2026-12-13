@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke="#f4f4f2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="1600" height="900" fill="#0b0b0b" stroke="none"/>
+<path d="M330 330h300l-30 360a40 40 0 0 1-40 36H400a40 40 0 0 1-40-36Z" stroke-width="12"/>
+<path d="M310 330h340" stroke-width="12"/><path d="M370 450h220" stroke-width="5" opacity=".6"/>
+<path d="M630 300c60-60 150-80 230-50" stroke-width="8"/>
+<path d="M860 250c40 10 80 30 110 60l-90 120c-40-20-80-30-120-30Z" stroke-width="10"/>
+<g stroke-width="5" opacity=".75"><circle cx="1000" cy="520" r="10"/><circle cx="1050" cy="580" r="8"/><circle cx="980" cy="610" r="7"/><circle cx="1110" cy="530" r="6"/></g>
+<rect x="1150" y="330" width="240" height="360" rx="30" stroke-width="10"/><path d="M1190 330v-40h160v40" stroke-width="10"/>
+<path d="M1200 470h140M1200 530h140M1200 590h90" stroke-width="5" opacity=".7"/>
+<text x="800" y="790" text-anchor="middle" fill="#f4f4f2" stroke="none" font-family="Archivo,system-ui,sans-serif" font-size="34" font-weight="800" letter-spacing="8">3–5 G A DAY · EVERY DAY</text>
+</svg>
