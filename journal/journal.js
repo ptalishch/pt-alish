@@ -93,5 +93,59 @@
     }, {once: true});
   });
 
+  // ---------- Newsletter (Brevo) + article suggestions (Formspree) ----------
+  (function forms() {
+    const box = document.getElementById('jforms'), cfg = window.JOURNAL_FORMS || {};
+    if (!box) return;
+    const brevo = (cfg.brevoFormUrl || '').trim(), fs = (cfg.formspreeId || '').trim();
+    if (!/^https:\/\/[a-z0-9-]+\.sibforms\.com\/serve\//i.test(brevo) || !/^[A-Za-z0-9]{6,12}$/.test(fs)) return; // not connected yet: stay hidden
+    box.hidden = false;
+    const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    const say = (el, msg, ok) => { el.textContent = msg; el.className = 'fmsg ' + (ok ? 'ok' : 'err'); };
+    const busy = (f, on, label) => { const b = f.querySelector('button[type=submit]'); b.disabled = on; if (label) b.textContent = label; };
+
+    const nl = document.getElementById('nl-form'), nlMsg = document.getElementById('nl-msg');
+    nl.addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = nl.EMAIL.value.trim();
+      nl.EMAIL.setAttribute('aria-invalid', !emailOk(email));
+      if (!emailOk(email)) { say(nlMsg, 'Please enter a valid email address.'); nl.EMAIL.focus(); return; }
+      if (!nl.OPT_IN.checked) { say(nlMsg, 'Please tick the box to agree to receive the newsletter.'); nl.OPT_IN.focus(); return; }
+      if (nl.email_address_check.value) return; // bot
+      busy(nl, true, 'Sending…');
+      const data = new FormData(); data.append('EMAIL', email); data.append('OPT_IN', '1'); data.append('email_address_check', ''); data.append('locale', 'en');
+      try {
+        const r = await fetch(brevo + (brevo.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body: data });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.success !== false) { nl.reset(); say(nlMsg, 'Almost done! Check your inbox and click the confirmation link to start receiving new articles.', true); }
+        else say(nlMsg, (j.message || 'Something went wrong. Please try again in a moment.'));
+      } catch (err) { say(nlMsg, 'Could not connect. Please check your internet connection and try again.'); }
+      busy(nl, false, 'Subscribe');
+    });
+
+    const sg = document.getElementById('sg-form'), sgMsg = document.getElementById('sg-msg');
+    sg.addEventListener('submit', async e => {
+      e.preventDefault();
+      const topic = sg.topic.value.trim(), email = sg.email.value.trim();
+      sg.topic.setAttribute('aria-invalid', topic.length < 3);
+      if (topic.length < 3) { say(sgMsg, 'Please add the topic you would like me to write about.'); sg.topic.focus(); return; }
+      if (email && !emailOk(email)) { say(sgMsg, 'That email address does not look right. Fix it or leave it empty.'); sg.email.focus(); return; }
+      if (sg._gotcha.value) return; // bot
+      busy(sg, true, 'Sending…');
+      const body = new FormData();
+      body.append('topic', topic); body.append('details', sg.details.value.trim()); body.append('name', sg.name.value.trim());
+      if (email) { body.append('email', email); body.append('_replyto', email); }
+      body.append('_subject', 'Fitness Journal article idea: ' + topic.slice(0, 80));
+      body.append('_gotcha', '');
+      try {
+        const r = await fetch('https://formspree.io/f/' + fs, { method: 'POST', body, headers: { Accept: 'application/json' } });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok) { sg.reset(); say(sgMsg, 'Thank you! Your idea has been sent. Keep an eye on the Journal, it might be the next article.', true); }
+        else say(sgMsg, (j.errors && j.errors[0] && j.errors[0].message) || 'Something went wrong. Please try again in a moment.');
+      } catch (err) { say(sgMsg, 'Could not connect. Please check your internet connection and try again.'); }
+      busy(sg, false, 'Submit your idea');
+    });
+  })();
+
   reveal(document);
 })();

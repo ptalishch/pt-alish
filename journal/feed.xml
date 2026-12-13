@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>PT Alish – Fitness Journal</title>
+  <link>https://ptalsh.dk/journal/</link>
+  <atom:link href="https://ptalsh.dk/journal/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Knowledge. Movement. Progress. Evidence-based articles on training, nutrition and health from PT Alish, personal trainer in Copenhagen.</description>
+  <language>en</language>
+  <item>
+    <title>Why Should Everyone Exercise?</title>
+    <link>https://ptalsh.dk/journal/why-everyone-should-exercise/</link>
+    <guid isPermaLink="true">https://ptalsh.dk/journal/why-everyone-should-exercise/</guid>
+    <category>Fitness Fundamentals</category>
+    <pubDate>Sun, 13 Dec 2026 08:00:00 +0100</pubDate>
+    <description>What the WHO and NHS actually recommend, what regular movement does for your heart, muscles, bones and mind, and how to start without overdoing it.</description>
+    <enclosure url="https://ptalsh.dk/journal/img/why-everyone-should-exercise.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Zero-Sugar Soda vs. Sugary Soda: Which Is Better for Your Health?</title>
+    <link>https://ptalsh.dk/journal/zero-sugar-vs-sugary-soda/</link>
+    <guid isPermaLink="true">https://ptalsh.dk/journal/zero-sugar-vs-sugary-soda/</guid>
+    <category>Nutrition</category>
+    <pubDate>Sun, 13 Dec 2026 08:00:00 +0100</pubDate>
+    <description>Regular or zero-sugar? What sugar and sweeteners do in your body, what the research and the WHO say, and which drink is the smarter everyday choice.</description>
+    <enclosure url="https://ptalsh.dk/journal/img/zero-sugar-vs-sugary-soda.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Creatine: Does It Really Work?</title>
+    <link>https://ptalsh.dk/journal/creatine-does-it-work/</link>
+    <guid isPermaLink="true">https://ptalsh.dk/journal/creatine-does-it-work/</guid>
+    <category>Nutrition</category>
+    <pubDate>Sun, 13 Dec 2026 08:00:00 +0100</pubDate>
+    <description>What creatine is, how it works in your muscles, how much to take, whether it is safe and the myths worth ignoring, backed by the research.</description>
+    <enclosure url="https://ptalsh.dk/journal/img/creatine-does-it-work.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Can You Build Muscle and Lose Fat at the Same Time?</title>
+    <link>https://ptalsh.dk/journal/build-muscle-and-lose-fat/</link>
+    <guid isPermaLink="true">https://ptalsh.dk/journal/build-muscle-and-lose-fat/</guid>
+    <category>Fat Loss</category>
+    <pubDate>Sun, 13 Dec 2026 08:00:00 +0100</pubDate>
+    <description>Body recomposition explained: who can do it, what the studies show, and how to train, eat and track progress to make it happen.</description>
+    <enclosure url="https://ptalsh.dk/journal/img/build-muscle-and-lose-fat.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Pump, Soreness and Sweat: Signs of Muscle Growth?</title>
+    <link>https://ptalsh.dk/journal/pump-soreness-sweat-muscle-growth/</link>
+    <guid isPermaLink="true">https://ptalsh.dk/journal/pump-soreness-sweat-muscle-growth/</guid>
+    <category>Training Science</category>
+    <pubDate>Sun, 13 Dec 2026 08:00:00 +0100</pubDate>
+    <description>A big pump, sore legs or a soaked shirt do not prove a workout built muscle. What the research says, and better signs your training works.</description>
+    <enclosure url="https://ptalsh.dk/journal/img/pump-soreness-sweat-muscle-growth.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Weight Gain vs. Muscle Gain</title>
+    <link>https://ptalsh.dk/journal/weight-gain-vs-muscle-gain/</link>
+    <guid isPermaLink="true">https://ptalsh.dk/journal/weight-gain-vs-muscle-gain/</guid>
+    <category>Muscle &amp; Strength</category>
+    <pubDate>Sun, 13 Dec 2026 08:00:00 +0100</pubDate>
+    <description>The scale goes up, but is it muscle? Why body weight is a mix of many things, how fast muscle really grows and how to track the right progress.</description>
+    <enclosure url="https://ptalsh.dk/journal/img/weight-gain-vs-muscle-gain.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>How Does Muscle Growth Actually Work?</title>
+    <link>https://ptalsh.dk/journal/how-muscle-growth-works/</link>
+    <guid isPermaLink="true">https://ptalsh.dk/journal/how-muscle-growth-works/</guid>
+    <category>Training Science</category>
+    <pubDate>Sun, 13 Dec 2026 08:00:00 +0100</pubDate>
+    <description>From muscle protein synthesis to mechanical tension: the science of hypertrophy explained simply, with what it means for your training.</description>
+    <enclosure url="https://ptalsh.dk/journal/img/how-muscle-growth-works.jpg" type="image/jpeg" length="0"/>
+  </item>
+</channel>
+</rss>
