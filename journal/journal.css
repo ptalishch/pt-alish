@@ -396,3 +396,49 @@ img,svg{max-width:100%}
 .jf-more{flex:none}
 .jf-more[open]{flex:1 1 100%;order:-1}
 @media(min-width:900px){.jforms{max-width:1320px;column-gap:20px}}
+/* =========================================================
+   MOBILE FLOATING BUTTONS + POPUPS (Journal home, ≤767px only)
+   ========================================================= */
+.jfab,.jpop-bg,.jpop-x,.m-only{display:none}
+@media(max-width:767px){
+  .d-only{display:none}.m-only{display:inline}
+  .jforms{border:0;padding:0!important;display:block}
+  .jforms>.jform{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:61;width:auto;padding:0!important;margin:0;max-width:440px;margin-left:auto;
+    visibility:hidden;opacity:0;transform:translateY(14px) scale(.98);transform-origin:bottom right;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+  .jforms>.jform.open{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .22s ease,transform .22s ease,visibility 0s}
+  .jforms .jform-box{position:relative;max-height:calc(100dvh - 100px);overflow:auto;padding:20px 18px 18px;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.6);height:auto!important}
+  .jform-idea .jform-box{border-color:#fff;background:#111}
+  .jform h2{padding-right:44px}
+  .jpop-x{display:grid;place-items:center;position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer}
+  .jpop-x svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+  .jpop-x:focus-visible{outline:2px solid #fff}
+  /* suggestion popup: all fields visible, button last */
+  #sg-form{display:flex;flex-direction:column;gap:10px}
+  #sg-form .jf-inline,#sg-form .jf-foot{display:contents}
+  #sg-form .jf-inline .fld{order:1}#sg-form .jf-more{order:2}#sg-form .small{order:3}#sg-form .jbtn{order:4;width:100%}#sg-form .fmsg{order:5}
+  #sg-form .jf-more summary{display:none}
+  #sg-form .jf-inline .vh{position:static!important;width:auto;height:auto;clip:auto;white-space:normal;order:0}
+  #sg-form .jf-inline .fld{display:grid;gap:5px}
+  #sg-form textarea{min-height:64px;height:64px}
+  #sg-form .small,#sg-form .jf-more,#sg-form .jf-more[open]{flex:none}
+  #sg-form .jf-more-in{gap:10px;padding-top:0}
+  #sg-form .row2{grid-template-columns:1fr 1fr;gap:10px}
+  .jforms>.jform .jf-form input[type=email],.jforms>.jform .jf-form input[type=text]{min-height:44px;padding:9px 12px}
+  .jforms>.jform .fld span{font-size:11.5px}
+  .jforms>.jform .jform-lead{margin-bottom:12px;font-size:14.5px}
+  .jforms>.jform h2{font-size:22px}
+  .jpop-bg{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);opacity:0;transition:opacity .22s}
+  .jpop-bg[hidden]{display:block;visibility:hidden;pointer-events:none}
+  .jpop-bg.on{opacity:1;visibility:visible}
+  .jfab{display:flex;flex-direction:row;gap:10px;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:62}
+  .jfab[hidden]{display:none}
+  .jfab button{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:transform .2s}
+  .jfab button:active{transform:scale(.94)}
+  .jfab button[hidden]{display:none}
+  .jfab svg{width:23px;height:23px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .jfab-nl{background:#000;border:1px solid #fff}.jfab-nl svg{stroke:#fff}
+  .jfab-sg{background:#fff;border:1px solid #000}.jfab-sg svg{stroke:#000}
+  .jfab button[aria-expanded=true]{box-shadow:0 0 0 2px #0b0b0b,0 0 0 4px #fff}
+  body.has-jfab footer.jf{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){.jforms>.jform,.jforms>.jform.open,.jpop-bg{transition:none}}

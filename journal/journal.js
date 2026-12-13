@@ -127,6 +127,39 @@
       busy(nl, false, 'Subscribe');
     });
 
+    // ---- phone only: two floating buttons open the same forms as small popups ----
+    (function popups() {
+      const fab = document.getElementById('jfab'), bg = document.getElementById('jpop-bg');
+      if (!fab || !bg) return;
+      const mq = window.matchMedia('(max-width:767px)');
+      const btns = { suggest: fab.querySelector('.jfab-sg'), newsletter: fab.querySelector('.jfab-nl') };
+      btns.newsletter.hidden = !hasNl; btns.suggest.hidden = !hasSg;
+      fab.hidden = false; document.body.classList.add('has-jfab');
+      let openId = null, last = null;
+      const close = () => {
+        if (!openId) return;
+        document.getElementById(openId).classList.remove('open');
+        btns[openId].setAttribute('aria-expanded', 'false');
+        bg.classList.remove('on'); setTimeout(() => { if (!openId) bg.hidden = true; }, 230);
+        openId = null; if (last) last.focus();
+      };
+      const open = id => {
+        if (openId === id) return close();
+        close();
+        const sec = document.getElementById(id);
+        if (id === 'suggest') { const d = sec.querySelector('.jf-more'); if (d) d.open = true; }
+        bg.hidden = false; requestAnimationFrame(() => bg.classList.add('on'));
+        sec.classList.add('open'); btns[id].setAttribute('aria-expanded', 'true');
+        openId = id; last = btns[id];
+        setTimeout(() => { const f = sec.querySelector(id === 'suggest' ? '#sg-topic' : '#nl-email'); if (f) f.focus({ preventScroll: true }); }, 240);
+      };
+      Object.entries(btns).forEach(([id, b]) => b.addEventListener('click', () => open(id)));
+      document.querySelectorAll('.jpop-x').forEach(x => x.addEventListener('click', close));
+      bg.addEventListener('click', close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      mq.addEventListener('change', () => { if (!mq.matches) close(); });
+    })();
+
     const sg = document.getElementById('sg-form'), sgMsg = document.getElementById('sg-msg');
     // side by side: opening "Add details" grows only the suggestion box, the newsletter box keeps its size
     const more = sg.querySelector('.jf-more'), nlBox = document.querySelector('#newsletter .jform-box');
