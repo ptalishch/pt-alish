@@ -344,38 +344,42 @@ img,svg{max-width:100%}
 /* =========================================================
    NEWSLETTER + ARTICLE SUGGESTION (journal home, bottom)
    ========================================================= */
-.jforms{border-top:1px solid var(--line)}
-.jform{padding-block:clamp(48px,7vw,88px)}
-.jform+.jform{border-top:1px solid var(--line)}
-.jform-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
-.jform-copy .kicker{margin:0 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.jform-copy h2{margin:0 0 14px;font-weight:900;font-stretch:75%;text-transform:uppercase;line-height:1;font-size:clamp(32px,4.2vw,52px)}
-.jform-copy p{margin:0;color:#d6d6d3;font-size:clamp(16.5px,1.4vw,18px);line-height:1.6;max-width:44ch}
-.jform-news .jform-in{padding:clamp(24px,4vw,44px);border:1px solid #fff;border-radius:18px;background:#0f0f0f}
-.jform-idea .jf-form{padding:clamp(20px,3vw,32px);border:1px dashed #3a3a3a;border-radius:18px;background:var(--card)}
-.jf-form{display:grid;gap:14px}
-.jf-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fld{display:grid;gap:6px}
-.fld span{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.jforms{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,64px);display:grid;gap:clamp(18px,2.5vw,28px)}
+.jforms>.jform{width:100%;box-sizing:border-box}
+.jform-box{max-width:680px;margin-inline:auto;padding:clamp(20px,3vw,32px);border-radius:16px;background:var(--card);border:1px solid #2a2a2a}
+.jform-news .jform-box{border-color:#fff;background:#0f0f0f}
+.jform .kicker{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.jform h2{margin:0 0 6px;font-weight:900;font-stretch:75%;text-transform:uppercase;line-height:1.05;font-size:clamp(22px,2.4vw,28px)}
+.jform-lead{margin:0 0 16px;color:#cfcfcc;font-size:15.5px;line-height:1.5}
+.jf-form{display:grid;gap:12px}
+.jf-inline{display:flex;gap:10px;align-items:stretch}
+.jf-inline .fld{flex:1;min-width:0}
+.jf-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:grid;gap:5px}
+.fld span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .fld em{font-style:normal;font-weight:500;color:var(--mute);text-transform:none;letter-spacing:0}
-.jf-form input[type=email],.jf-form input[type=text],.jf-form textarea{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #3a3a3a;border-radius:10px;background:#0b0b0b;color:var(--ink);font:inherit;font-size:16px}
-.jf-form textarea{resize:vertical;min-height:110px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.jf-form input[type=email],.jf-form input[type=text],.jf-form textarea{width:100%;box-sizing:border-box;min-height:46px;padding:10px 14px;border:1px solid #3a3a3a;border-radius:10px;background:#0b0b0b;color:var(--ink);font:inherit;font-size:16px}
+.jf-form textarea{resize:vertical;min-height:84px}
 .jf-form input:focus,.jf-form textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
 .jf-form [aria-invalid=true]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#cfcfcc;cursor:pointer}
-.consent input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#fff}
-.jbtn{justify-self:start;min-height:52px;padding:0 28px;border:0;border-radius:10px;background:#fff;color:#000;font:inherit;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .2s}
+.jf-more summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:14px;color:#d6d6d3;list-style:none}
+.jf-more summary::-webkit-details-marker{display:none}
+.jf-more summary::before{content:"";width:14px;height:14px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");transition:transform .2s}
+.jf-more[open] summary::before{transform:rotate(45deg)}
+.jf-more-in{display:grid;gap:12px;padding-top:4px}
+.consent{display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.45;color:#cfcfcc;cursor:pointer;min-height:44px}
+.consent input{flex:none;width:20px;height:20px;margin:0;accent-color:#fff}
+.jbtn{flex:none;min-height:46px;padding:0 22px;border:0;border-radius:10px;background:#fff;color:#000;font:inherit;font-size:13.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .2s;white-space:nowrap}
 .jbtn:hover{transform:translateY(-2px)}.jbtn:disabled{opacity:.6;cursor:wait;transform:none}
 .jform-idea .jbtn{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px var(--card),inset 0 0 0 5px #fff}
-.jf-form .small{margin:0;font-size:13px;line-height:1.55;color:var(--mute)}
+.jf-form .small{margin:0;font-size:12.5px;line-height:1.5;color:var(--mute)}
 .jf-form .small a,.consent a{color:#fff}
-.fmsg{margin:0;font-size:15px;line-height:1.5;min-height:0}
+.fmsg{margin:0;font-size:14.5px;line-height:1.5}
 .fmsg:empty{display:none}
-.fmsg.ok{padding:12px 14px;border-radius:10px;background:#fff;color:#000;font-weight:600}
-.fmsg.err{padding:10px 12px;border-radius:10px;border:1px solid #fff;color:#fff}
-.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
-@media(max-width:860px){.jform-in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.jform{padding-inline:20px}.jform-news .jform-in{padding:22px 18px}.jf-form .row2{grid-template-columns:1fr}.jbtn{justify-self:stretch;width:100%}.jform-idea .jf-form{padding:18px}}
-@media(max-width:340px){.jform{padding-inline:18px}}
-@media(prefers-reduced-motion:reduce){.jbtn{transition:none}}
+.fmsg.ok{padding:10px 14px;border-radius:10px;background:#fff;color:#000;font-weight:600}
+.fmsg.err{padding:9px 12px;border-radius:10px;border:1px solid #fff;color:#fff}
+.jforms .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+@media(max-width:640px){.jforms{padding-inline:20px}.jform{padding-inline:0}.jform-box{padding:20px 18px}.jf-inline{flex-direction:column}.jbtn{width:100%}.jf-form .row2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.jbtn,.jf-more summary::before{transition:none}}
 .jforms [hidden]{display:none!important}
