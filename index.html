@@ -397,6 +397,18 @@ nav .twm{white-space:nowrap;flex:none}
 @media(min-width:1021px) and (max-width:1240px){#menu a[href="journal/"]{font-size:14px!important;padding-inline:8px!important}}
 @media(min-width:1021px) and (max-width:1120px){#menu a[href="journal/"]{font-size:13.5px!important;padding-inline:6px!important}}
 @media(min-width:761px) and (max-width:1020px){#menu a[href="journal/"]{font-size:14px!important;padding:8px 10px!important}}
+
+/* footer links with line-art icons (same as the Journal footer) */
+footer .f-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+footer .f-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:600;margin:0!important}
+footer .f-links a::before{content:"";width:20px;height:20px;flex:none;background:center/20px 20px no-repeat}
+footer .f-links .f-home::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2.5%2011.2%2012%203l9.5%208.2%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M4.8%209.4V21h14.4V9.4%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.6h10.8%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%227.8%22%20y%3D%2212.6%22%20width%3D%221.8%22%20height%3D%226%22%20rx%3D%22.5%22%20fill%3D%22%23fff%22%20stroke-width%3D%22.6%22%2F%3E%3Crect%20x%3D%2214.4%22%20y%3D%2212.6%22%20width%3D%221.8%22%20height%3D%226%22%20rx%3D%22.5%22%20fill%3D%22%23fff%22%20stroke-width%3D%22.6%22%2F%3E%3Crect%20x%3D%229.9%22%20y%3D%2213.6%22%20width%3D%221.1%22%20height%3D%224%22%20rx%3D%22.4%22%20fill%3D%22%23fff%22%20stroke-width%3D%22.5%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2213.6%22%20width%3D%221.1%22%20height%3D%224%22%20rx%3D%22.4%22%20fill%3D%22%23fff%22%20stroke-width%3D%22.5%22%2F%3E%3C%2Fsvg%3E")}
+footer .f-links .f-jr::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M12%206.5C10%205%207%204.5%203%204.8v13.4c4-.3%207%20.2%209%201.8%202-1.6%205-2.1%209-1.8V4.8c-4-.3-7%20.2-9%201.7Z%22/%3E%3Cpath%20d%3D%22M12%206.5V20%22/%3E%3C/svg%3E")}
+footer .f-links .f-wa::before{content:none}
+footer .f-links .f-wa svg{width:20px;height:20px;fill:#7BE8A4;flex:none}
+footer .f-links a:hover{text-decoration:underline;text-underline-offset:4px}
+footer .wrap{align-items:center}
+@media(min-width:761px){footer{padding-right:max(5vw,104px)}}
 </style>
 </head>
 <body>
@@ -608,7 +620,7 @@ nav .twm{white-space:nowrap;flex:none}
 <footer>
   <div class="wrap">
     <span>© 2026 PT Alish · Personal training in Copenhagen and online</span>
-    <a class="wa" data-msg="Hi Alish, I have a question about personal training." target="_blank" rel="noopener">WhatsApp</a><a href="#home">Back to top</a>
+    <span class="f-links"><a class="f-home" href="#home">Website</a><a class="f-jr" href="journal/">Fitness Journal</a><a class="f-wa wa" data-msg="Hi Alish, I have a question about personal training." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></span>
   </div>
 </footer>
 
