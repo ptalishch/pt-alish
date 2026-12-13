@@ -145,3 +145,16 @@ img,svg{max-width:100%}
 .jf a{text-decoration:none}.jf a:hover{text-decoration:underline}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#fff;color:#000;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:all .3s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* journal logo: barbell grows and shrinks on its own, like the main site */
+@property --k{syntax:'<number>';inherits:true;initial-value:0}
+@keyframes jlift{0%,20%{--k:0}70%,100%{--k:1}}
+.jlogo{animation:jlift 1.6s cubic-bezier(.45,0,.25,1) infinite alternate;height:44px}
+.jlogo span{display:inline-block;transform:scale(calc(1 + .05*var(--k)))}
+.jlogo .bar{height:calc(4px + 1px*var(--k))}
+.jlogo .p1{height:calc(24px + 10px*var(--k));width:calc(6px + 2px*var(--k))}
+.jlogo .p2{height:calc(16px + 10px*var(--k));width:calc(4px + 2px*var(--k))}
+.jlogo .p0{width:calc(7px*var(--k));height:calc(14px + 16px*var(--k));opacity:var(--k);margin:0 calc(1px*var(--k))}
+@media(prefers-reduced-motion:reduce){.jlogo{animation:none}}
+.feat .cv{aspect-ratio:16/9;border-bottom:0;border-right:1px solid var(--line)}
+@media(min-width:821px){.feat .cv{aspect-ratio:auto;height:100%;min-height:340px}.feat .cv img{object-position:left center}}
+@media(max-width:820px){.feat .cv{border-right:0;border-bottom:1px solid var(--line)}}
