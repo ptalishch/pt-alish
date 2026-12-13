@@ -265,6 +265,16 @@ input[aria-invalid=true]{border-color:#c4161c;outline:1px solid #c4161c}
 footer{padding:32px max(5vw,16px);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:14px;color:var(--mute)}
 footer a{text-decoration:none}
+/* Closing slogan with barbell underline */
+.slogan{padding:88px max(5vw,16px) 96px;text-align:center;border-top:1px solid var(--line)}
+.slogan h2{display:inline-block;margin:0;font-size:clamp(26px,4.6vw,56px);font-weight:800;letter-spacing:-.01em;line-height:1.1;text-transform:uppercase}
+.slogan .kick{display:block;font-size:.42em;font-weight:600;letter-spacing:.24em;margin-bottom:.5em;color:#555}
+.bb{display:flex;align-items:center;margin-top:18px;height:34px}
+.bb i{display:block;background:#000;flex:none}
+.bb .bar{flex:1;height:5px;border-radius:3px}
+.bb .p1{width:9px;height:34px;border-radius:3px}
+.bb .p2{width:7px;height:24px;border-radius:2px;margin:0 2px}
+.bb .col{width:5px;height:12px;border-radius:1px}
 </style>
 </head>
 <body>
@@ -484,6 +494,12 @@ footer a{text-decoration:none}
   </div>
 </section>
 </main>
+
+<section class="slogan" aria-label="Slogan">
+  <h2><span class="kick">PT Alish</span>Build your stronger self.
+    <span class="bb" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="col"></i><i class="bar"></i><i class="col"></i><i class="p2"></i><i class="p1"></i></span>
+  </h2>
+</section>
 
 <footer>
   <div class="wrap">
