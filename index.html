@@ -52,13 +52,16 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 #burger{display:none;width:44px;height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;padding:0;flex:none}
 #burger span{display:block;width:20px;height:2px;background:currentColor;margin:4px auto}
 @media(max-width:1020px){
-nav{flex-wrap:wrap;gap:12px}
+html{scroll-padding-top:116px}
+nav{flex-wrap:wrap;gap:8px 12px;padding-top:6px}
 nav .btn{margin-inline-start:auto}
-#burger{display:block}
-.links{display:none;order:3;flex-basis:100%;flex-direction:column;gap:0;margin:0;padding-bottom:8px}
-.links.open{display:flex}
-.links a{padding:14px 0;border-top:1px solid var(--line);font-size:17px}
+#burger{display:none!important}
+.links{display:flex;order:3;flex-basis:100%;flex-wrap:nowrap;justify-content:space-between;gap:2px;margin:0 calc(-1*max(5vw,16px)) 0;padding:0 max(5vw,16px) 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.links::-webkit-scrollbar{display:none}
+.links a{padding:8px 10px;font-size:14px}
 }
+.links a{flex:none}
+@media(max-width:560px){html{scroll-padding-top:150px}.links{flex-wrap:wrap;justify-content:center;gap:2px 0;overflow:visible}.links a{font-size:14px;padding:6px 9px!important}}
 @media(max-width:480px){nav .btn{padding:0 14px;font-size:14px}nav .btn svg{display:none}.logo{font-size:20px}}
 @media(max-width:400px){.logo{gap:3px;font-size:15px;min-height:42px}.lb .bcol{display:none}.lb .bbar{width:6px}.lb .bp1{height:20px;width:5px}.lb .bp2{height:14px;width:4px}}
 
@@ -261,7 +264,7 @@ input[aria-invalid=true]{border-color:#c4161c;outline:1px solid #c4161c}
 .links{gap:6px}
 .links a:hover{background:light-dark(#f2f2f0,#1c1c1c);color:var(--ink);text-decoration:none}
 .links a.on{background:light-dark(#e9e9e6,#262626);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px light-dark(#dcdcd8,#333)}
-@media(max-width:1020px){.links a{border-radius:0;padding-inline:10px}}
+@media(max-width:1020px){.links a{border-radius:6px;padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){.links a{transition:none}}
 
 /* WhatsApp logo in green; buttons stay black and white */
