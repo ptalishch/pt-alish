@@ -44,11 +44,6 @@ nav{display:flex;align-items:center;gap:24px;min-height:68px;padding-inline:max(
 .lb .bp2{width:5px;height:18px;border-radius:2px;margin:0 1px}
 .lb .bp0{width:0;height:16px;border-radius:2px;opacity:0;margin:0}
 .lt{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.logo:hover .lt,.logo:focus-visible .lt,.logo:active .lt{transform:scale(1.05)}
-.logo:hover .bbar,.logo:focus-visible .bbar,.logo:active .bbar{height:5px}
-.logo:hover .bp1,.logo:focus-visible .bp1,.logo:active .bp1{height:36px;width:8px}
-.logo:hover .bp2,.logo:focus-visible .bp2,.logo:active .bp2{height:28px;width:7px}
-.logo:hover .bp0,.logo:focus-visible .bp0,.logo:active .bp0{width:8px;height:32px;opacity:1;margin:0 1px}
 @media(prefers-reduced-motion:reduce){.lb i,.lt{transition:none}}
 .links{display:flex;gap:22px;margin-inline-start:auto;overflow-x:auto}
 .links a{text-decoration:none;font-size:15px;white-space:nowrap;padding-block:10px}
@@ -290,13 +285,24 @@ footer a{text-decoration:none}
 .bb .p2{width:7px;height:24px;border-radius:2px;margin:0 2px}
 .bb .p0{width:0;height:20px;border-radius:3px;opacity:0;margin:0}
 .bb .col{width:5px;height:12px;border-radius:1px}
-.slogan h2:hover,.slogan h2:focus,.slogan h2:active{transform:scale(1.04)}
-.slogan h2:hover .bar,.slogan h2:focus .bar,.slogan h2:active .bar{height:7px}
-.slogan h2:hover .p1,.slogan h2:focus .p1,.slogan h2:active .p1{height:50px;width:11px}
-.slogan h2:hover .p2,.slogan h2:focus .p2,.slogan h2:active .p2{height:38px;width:9px}
-.slogan h2:hover .p0,.slogan h2:focus .p0,.slogan h2:active .p0{width:11px;height:46px;opacity:1;margin:0 2px}
-.slogan h2:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.slogan h2,.bb i{transition:none}}
+/* Barbells "get stronger" on their own: a slow grow-and-shrink loop */
+@property --k{syntax:'<number>';inherits:true;initial-value:0}
+@keyframes lift{0%,20%{--k:0}70%,100%{--k:1}}
+.logo,.slogan h2{animation:lift 1.6s cubic-bezier(.45,0,.25,1) infinite alternate}
+.lb i,.lt,.bb i,.slogan h2{transition:none}
+.lt{transform:scale(calc(1 + .05*var(--k)))}
+.lb .bbar{height:calc(4px + 1px*var(--k))}
+.lb .bp1{height:calc(26px + 10px*var(--k));width:calc(6px + 2px*var(--k))}
+.lb .bp2{height:calc(18px + 10px*var(--k));width:calc(5px + 2px*var(--k))}
+.lb .bp0{width:calc(8px*var(--k));height:calc(16px + 16px*var(--k));opacity:var(--k);margin:0 calc(1px*var(--k))}
+@media(max-width:400px){.lb .bp1{height:calc(20px + 6px*var(--k));width:calc(5px + 1px*var(--k))}.lb .bp2{height:calc(14px + 6px*var(--k));width:4px}.lb .bp0{width:calc(5px*var(--k));height:calc(12px + 10px*var(--k))}}
+.slogan h2{transform:scale(calc(1 + .04*var(--k)))}
+.bb .bar{height:calc(5px + 2px*var(--k))}
+.bb .p1{height:calc(34px + 16px*var(--k));width:calc(9px + 2px*var(--k))}
+.bb .p2{height:calc(24px + 14px*var(--k));width:calc(7px + 2px*var(--k))}
+.bb .p0{width:calc(11px*var(--k));height:calc(20px + 26px*var(--k));opacity:var(--k);margin:0 calc(2px*var(--k))}
+@media(prefers-reduced-motion:reduce){.logo,.slogan h2{animation:none}}
 </style>
 </head>
 <body>
@@ -518,7 +524,7 @@ footer a{text-decoration:none}
 </main>
 
 <section class="slogan" aria-label="Slogan">
-  <h2 tabindex="0"><span class="kick">PT Alish</span>Build your stronger self.
+  <h2><span class="kick">PT Alish</span>Build your stronger self.
     <span class="bb" aria-hidden="true"><i class="p0"></i><i class="p1"></i><i class="p2"></i><i class="col"></i><i class="bar"></i><i class="col"></i><i class="p2"></i><i class="p1"></i><i class="p0"></i></span>
   </h2>
 </section>
