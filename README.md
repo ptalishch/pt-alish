@@ -1,0 +1,1 @@
+A modern, responsive personal training website based in Copenhagen, Denmark. PT Alish offers personal training, online coaching, nutrition guidance, fitness calculators and educational fitness articles. Built with a clean, minimalist black-and-white design to help people build strength, improve fitness and develop healthier lifestyles.
