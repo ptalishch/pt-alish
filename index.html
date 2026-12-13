@@ -265,16 +265,24 @@ input[aria-invalid=true]{border-color:#c4161c;outline:1px solid #c4161c}
 footer{padding:32px max(5vw,16px);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:14px;color:var(--mute)}
 footer a{text-decoration:none}
-/* Closing slogan with barbell underline */
-.slogan{padding:88px max(5vw,16px) 96px;text-align:center;border-top:1px solid var(--line)}
-.slogan h2{display:inline-block;margin:0;font-size:clamp(26px,4.6vw,56px);font-weight:800;letter-spacing:-.01em;line-height:1.1;text-transform:uppercase}
-.slogan .kick{display:block;font-size:.42em;font-weight:600;letter-spacing:.24em;margin-bottom:.5em;color:#555}
-.bb{display:flex;align-items:center;margin-top:18px;height:34px}
-.bb i{display:block;background:#000;flex:none}
+/* Closing slogan with barbell underline: white on black; hover loads the bar */
+.slogan{padding:88px max(5vw,16px) 96px;text-align:center;background:#000;color:#fff}
+.slogan h2{display:inline-block;margin:0;font-size:clamp(26px,4.6vw,56px);font-weight:800;letter-spacing:-.01em;line-height:1.1;text-transform:uppercase;cursor:default;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.slogan .kick{display:block;font-size:.42em;font-weight:600;letter-spacing:.24em;margin-bottom:.5em;color:#fff}
+.bb{display:flex;align-items:center;justify-content:center;margin-top:18px;height:52px}
+.bb i{display:block;background:#fff;flex:none;transition:all .45s cubic-bezier(.2,.8,.2,1)}
 .bb .bar{flex:1;height:5px;border-radius:3px}
 .bb .p1{width:9px;height:34px;border-radius:3px}
 .bb .p2{width:7px;height:24px;border-radius:2px;margin:0 2px}
+.bb .p0{width:0;height:20px;border-radius:3px;opacity:0;margin:0}
 .bb .col{width:5px;height:12px;border-radius:1px}
+.slogan h2:hover,.slogan h2:focus,.slogan h2:active{transform:scale(1.04)}
+.slogan h2:hover .bar,.slogan h2:focus .bar,.slogan h2:active .bar{height:7px}
+.slogan h2:hover .p1,.slogan h2:focus .p1,.slogan h2:active .p1{height:50px;width:11px}
+.slogan h2:hover .p2,.slogan h2:focus .p2,.slogan h2:active .p2{height:38px;width:9px}
+.slogan h2:hover .p0,.slogan h2:focus .p0,.slogan h2:active .p0{width:11px;height:46px;opacity:1;margin:0 2px}
+.slogan h2:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.slogan h2,.bb i{transition:none}}
 </style>
 </head>
 <body>
@@ -496,8 +504,8 @@ footer a{text-decoration:none}
 </main>
 
 <section class="slogan" aria-label="Slogan">
-  <h2><span class="kick">PT Alish</span>Build your stronger self.
-    <span class="bb" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="col"></i><i class="bar"></i><i class="col"></i><i class="p2"></i><i class="p1"></i></span>
+  <h2 tabindex="0"><span class="kick">PT Alish</span>Build your stronger self.
+    <span class="bb" aria-hidden="true"><i class="p0"></i><i class="p1"></i><i class="p2"></i><i class="col"></i><i class="bar"></i><i class="col"></i><i class="p2"></i><i class="p1"></i><i class="p0"></i></span>
   </h2>
 </section>
 
