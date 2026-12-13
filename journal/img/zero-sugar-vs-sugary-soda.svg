@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke="#f4f4f2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="1600" height="900" fill="#0b0b0b" stroke="none"/>
+<g stroke-width="10">
+<path d="M430 200h240l20 40v420l-20 40H430l-20-40V240Z"/><path d="M450 170h200"/>
+<path d="M930 200h240l20 40v420l-20 40H930l-20-40V240Z"/><path d="M950 170h200"/></g>
+<g stroke-width="5" opacity=".6"><path d="M410 300h280M410 600h280M910 300h280M910 600h280"/></g>
+<g fill="#f4f4f2" stroke="none" font-family="Archivo,system-ui,sans-serif" font-weight="900" text-anchor="middle">
+<text x="550" y="420" font-size="64">SUGAR</text><text x="550" y="490" font-size="34" font-weight="700">35 g · 140 kcal</text>
+<text x="1050" y="420" font-size="64">ZERO</text><text x="1050" y="490" font-size="34" font-weight="700">0 g · ≈ 1 kcal</text>
+<text x="800" y="460" font-size="56" font-weight="800">vs</text>
+<text x="800" y="800" font-size="34" font-weight="800" letter-spacing="8">330 ML CAN · SAME FIZZ, DIFFERENT DRINK</text></g>
+</svg>
