@@ -163,3 +163,4 @@ img,svg{max-width:100%}
 .prose figure.frame img{border:1px solid #0b0b0b;outline:6px solid #0b0b0b;outline-offset:-7px;border-radius:2px}
 .prose figure.frame figcaption{background:transparent;border:0;color:#3a3a3a;padding:12px 4px 0;font-size:13px;text-align:center}
 @media(max-width:560px){.prose figure.frame{padding:8px}}
+.acover img.natural{aspect-ratio:auto!important;height:auto!important;object-fit:contain}
