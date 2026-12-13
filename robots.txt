@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /journal/article-template/
+Sitemap: https://ptalsh.dk/sitemap.xml

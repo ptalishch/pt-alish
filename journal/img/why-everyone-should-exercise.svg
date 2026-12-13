@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke="#f4f4f2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="1600" height="900" fill="#0b0b0b" stroke="none"/>
+<g opacity=".08" stroke-width="2"><path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600"/><path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/></g>
+<path d="M800 735C620 600 470 495 470 340c0-95 72-165 160-165 70 0 125 38 170 100 45-62 100-100 170-100 88 0 160 70 160 165 0 155-150 260-330 395Z" stroke-width="14"/>
+<path d="M140 470H560l45-110 60 230 70-300 70 330 55-150H1460" stroke-width="10"/>
+<g stroke-width="8"><circle cx="1260" cy="210" r="42"/><path d="M1180 330h160M1210 330v-30M1310 330v-30"/></g>
+<g stroke-width="8"><path d="M280 700h140M300 700v-26h100v26M330 674v-24h40v24"/></g>
+<text x="140" y="820" fill="#f4f4f2" stroke="none" font-family="Archivo,system-ui,sans-serif" font-size="40" font-weight="800" letter-spacing="10">MOVE MORE · LIVE BETTER</text>
+</svg>

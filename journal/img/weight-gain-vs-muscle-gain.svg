@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke="#f4f4f2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="1600" height="900" fill="#0b0b0b" stroke="none"/>
+<rect x="180" y="200" width="520" height="520" rx="70" stroke-width="12"/>
+<rect x="290" y="270" width="300" height="120" rx="20" stroke-width="8"/>
+<text x="440" y="352" text-anchor="middle" fill="#f4f4f2" stroke="none" font-family="Archivo,system-ui,sans-serif" font-size="70" font-weight="900">+4.0</text>
+<path d="M260 660h80M540 660h80" stroke-width="10"/>
+<text x="440" y="560" text-anchor="middle" fill="#f4f4f2" stroke="none" font-family="Archivo,system-ui,sans-serif" font-size="150" font-weight="900">?</text>
+<g font-family="Archivo,system-ui,sans-serif" font-weight="800" font-size="34" stroke="none" fill="#f4f4f2">
+<text x="900" y="250" letter-spacing="6">WHAT THE SCALE ADDS UP</text></g>
+<g stroke-width="6">
+<rect x="900" y="290" width="520" height="80" rx="10" fill="#f4f4f2"/>
+<rect x="900" y="400" width="360" height="80" rx="10"/>
+<rect x="900" y="510" width="250" height="80" rx="10" stroke-dasharray="14 12"/>
+<rect x="900" y="620" width="160" height="80" rx="10" stroke-dasharray="4 14"/></g>
+<g font-family="Archivo,system-ui,sans-serif" font-weight="700" font-size="30" stroke="none">
+<text x="930" y="342" fill="#0b0b0b">MUSCLE</text><text x="1290" y="452" fill="#f4f4f2">FAT</text><text x="1180" y="562" fill="#f4f4f2">WATER</text><text x="1090" y="672" fill="#f4f4f2">FOOD &amp; GLYCOGEN</text></g>
+</svg>

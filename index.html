@@ -386,6 +386,17 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 #burger[aria-expanded="true"] span:nth-child(3){transform:rotate(-45deg)}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){#burger span::before,#burger span::after{transition:none}}
+/* Journal link (goes to the Fitness Journal pages): open-book icon */
+nav .twm{white-space:nowrap;flex:none}
+@media(min-width:1021px) and (max-width:1120px){nav{gap:10px!important}.logo{font-size:20px}.links a{padding-inline:6px!important;font-size:13.5px!important}#menu a[href="journal/"]{padding-inline:6px!important;font-size:13.5px!important}.links a:hover::before,.links a.on::before{width:16px!important;background-size:16px 16px!important;margin-right:4px!important}nav .btn{padding:0 14px}}
+@media(min-width:1021px) and (max-width:1240px){nav{gap:14px}.links{gap:0}.links a{padding-inline:8px!important;font-size:14px}#menu a[href="journal/"]{font-size:14px!important;padding-inline:8px!important}.links a:hover::before,.links a.on::before{width:18px;background-size:18px 18px;margin-right:5px}}
+.links a[href="journal/"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M12%206.5C10%205%207%204.5%203%204.8v13.4c4-.3%207%20.2%209%201.8%202-1.6%205-2.1%209-1.8V4.8c-4-.3-7%20.2-9%201.7Z%22/%3E%3Cpath%20d%3D%22M12%206.5V20%22/%3E%3C/svg%3E")}
+#menu a[href="journal/"]{display:flex!important;align-items:center;gap:16px;min-height:56px;padding:12px 16px!important;font-size:19px!important;font-weight:500;color:#fff!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important}
+@media(max-width:760px){#menu a[href="journal/"]::before{display:block!important;width:24px!important;height:24px!important;margin:0!important;background-size:24px 24px!important;opacity:.85!important;transform:none}}
+@media(min-width:761px){#menu a[href="journal/"]{display:inline-flex!important;min-height:0;padding:8px 10px!important;font-size:15px!important;font-weight:400;gap:0;border-radius:999px!important}#menu a[href="journal/"]:hover{box-shadow:inset 0 0 0 1.5px #8a8a8a,inset 0 0 0 4px #0b0b0b,inset 0 0 0 5px #8a8a8a!important}}
+@media(min-width:1021px) and (max-width:1240px){#menu a[href="journal/"]{font-size:14px!important;padding-inline:8px!important}}
+@media(min-width:1021px) and (max-width:1120px){#menu a[href="journal/"]{font-size:13.5px!important;padding-inline:6px!important}}
+@media(min-width:761px) and (max-width:1020px){#menu a[href="journal/"]{font-size:14px!important;padding:8px 10px!important}}
 </style>
 </head>
 <body>
@@ -401,6 +412,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
+      <a href="journal/">Journal</a>
     </div>
     <a class="btn wa twm" data-msg="Hey Alish! I&#39;m interested in training with you. I&#39;d love to know more about your coaching." target="_blank" rel="noopener" aria-label="Get started on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>GET STARTED</a>
     <button id="burger" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
