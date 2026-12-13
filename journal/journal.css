@@ -158,3 +158,8 @@ img,svg{max-width:100%}
 .feat .cv{aspect-ratio:16/9;border-bottom:0;border-right:1px solid var(--line)}
 @media(min-width:821px){.feat .cv{aspect-ratio:auto;height:100%;min-height:340px}.feat .cv img{object-position:left center}}
 @media(max-width:820px){.feat .cv{border-right:0;border-bottom:1px solid var(--line)}}
+/* framed picture */
+.prose figure.frame{margin:22px 0;padding:14px;background:#f4f4f2;border:0;border-radius:6px;box-shadow:0 0 0 1px #2a2a2a,0 18px 40px rgba(0,0,0,.55)}
+.prose figure.frame img{border:1px solid #0b0b0b;outline:6px solid #0b0b0b;outline-offset:-7px;border-radius:2px}
+.prose figure.frame figcaption{background:transparent;border:0;color:#3a3a3a;padding:12px 4px 0;font-size:13px;text-align:center}
+@media(max-width:560px){.prose figure.frame{padding:8px}}

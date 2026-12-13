@@ -3,7 +3,7 @@
    write it, then add one entry here with published: true. Newest first. */
 window.JOURNAL_CATEGORIES = ['Fitness Fundamentals', 'Muscle & Strength', 'Nutrition', 'Fat Loss', 'Recovery & Health', 'Training Science'];
 window.JOURNAL_POSTS = [
-  { slug: 'why-everyone-should-exercise', title: 'Why Should Everyone Exercise?', category: 'Fitness Fundamentals', minutes: 6, date: '2026-12-13', featured: true, published: true,
+  { slug: 'why-everyone-should-exercise', title: 'Why Should Everyone Exercise?', category: 'Fitness Fundamentals', minutes: 7, date: '2026-12-13', featured: true, published: true,
     excerpt: 'What the WHO and NHS actually recommend, what regular movement does for your heart, muscles, bones and mind, and how to start without overdoing it.',
     cover: 'img/why-everyone-should-exercise.jpg' },
   { slug: 'creatine-does-it-work', title: 'Creatine: Does It Really Work?', category: 'Nutrition', minutes: 5, date: '2026-12-13', published: true,
