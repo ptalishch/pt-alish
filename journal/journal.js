@@ -128,6 +128,14 @@
     });
 
     const sg = document.getElementById('sg-form'), sgMsg = document.getElementById('sg-msg');
+    // side by side: opening "Add details" grows only the suggestion box, the newsletter box keeps its size
+    const more = sg.querySelector('.jf-more'), nlBox = document.querySelector('#newsletter .jform-box');
+    if (more && nlBox) {
+      more.querySelector('summary').addEventListener('click', () => { // runs before the box opens
+        if (!more.open) { nlBox.style.height = nlBox.offsetHeight + 'px'; box.classList.add('more-open'); }
+      });
+      more.addEventListener('toggle', () => { if (!more.open) { box.classList.remove('more-open'); nlBox.style.height = ''; } });
+    }
     if (hasSg) sg.addEventListener('submit', async e => {
       e.preventDefault();
       const topic = sg.topic.value.trim(), email = sg.email.value.trim();
