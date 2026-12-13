@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+<rect width="1600" height="900" fill="#fff" stroke="none"/>
+<g transform="translate(60 0)">
+<!-- ground -->
+<path d="M420 840h760" stroke-width="3" opacity=".35"/>
+<!-- head -->
+<circle cx="740" cy="240" r="105" stroke-width="7"/>
+<path d="M705 140c6-14 18-20 30-14M748 136c8-12 20-14 30-4" stroke-width="5"/>
+<path d="M698 205c8-6 18-6 26 0M760 200c8-6 18-6 26 2" stroke-width="5"/>
+<ellipse cx="712" cy="230" rx="9" ry="13" fill="#111"/><ellipse cx="770" cy="228" rx="9" ry="13" fill="#111"/>
+<!-- straw + mouth -->
+<path d="M738 290c6 6 16 6 22 0" stroke-width="5"/>
+<path d="M745 292 640 380" stroke-width="7"/><path d="M745 292l18-8" stroke-width="7"/>
+<!-- body -->
+<path d="M745 345v320" stroke-width="7"/>
+<path d="M745 665l-50 160M745 665l45 160" stroke-width="7"/>
+<path d="M680 830h-40M790 830h40" stroke-width="7"/>
+<!-- left arm to glass -->
+<path d="M745 390c-50 30-90 70-110 70" stroke-width="7"/>
+<!-- right arm down -->
+<path d="M745 390c30 60 45 130 50 200" stroke-width="7"/><ellipse cx="797" cy="605" rx="12" ry="18" stroke-width="5"/>
+<!-- glass -->
+<path d="M590 370h90l-12 120h-66Z" stroke-width="6"/>
+<path d="M596 400h78" stroke-width="4"/>
+<g stroke-width="3"><circle cx="615" cy="430" r="5"/><circle cx="640" cy="455" r="4"/><circle cx="625" cy="470" r="3"/><circle cx="655" cy="425" r="4"/></g>
+<ellipse cx="600" cy="445" rx="14" ry="18" fill="#fff" stroke-width="5"/><ellipse cx="672" cy="445" rx="14" ry="18" fill="#fff" stroke-width="5"/>
+<path d="M565 360l-12-12M560 395l-16 0" stroke-width="4"/>
+<!-- thought bubble -->
+<circle cx="868" cy="178" r="8" stroke-width="4"/><circle cx="900" cy="150" r="13" stroke-width="4"/>
+<path d="M975 40h440a45 45 0 0 1 45 45v70a45 45 0 0 1-45 45H975a45 45 0 0 1-45-45V85a45 45 0 0 1 45-45Z" stroke-width="5"/>
+<text x="1195" y="137" text-anchor="middle" fill="#111" stroke="none" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="46" letter-spacing="2">SUGAR OR ZERO?</text>
+</g>
+</svg>
