@@ -442,3 +442,4 @@ img,svg{max-width:100%}
   body.has-jfab footer.jf{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 @media(max-width:767px) and (prefers-reduced-motion:reduce){.jforms>.jform,.jforms>.jform.open,.jpop-bg{transition:none}}
+.fmsg .fnote{display:block;margin-top:6px;font-size:13px;font-weight:500;line-height:1.45;opacity:.75}
