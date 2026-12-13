@@ -274,3 +274,25 @@ img,svg{max-width:100%}
   .jnav a{padding-inline:8px;font-size:14px}
 }
 @media(max-width:360px){.jlogo{font-size:17px}.jlogo span{margin:0 7px}.jlogo .bar{width:12px}.jlogo span{flex:none}}
+
+/* =========================================================
+   RESPONSIVE JOURNAL HOME (auto-resizes on every screen)
+   ========================================================= */
+.card h3{font-size:clamp(19px,1rem + .45vw,22px)}
+.card p{font-size:clamp(14.5px,.85rem + .15vw,15.5px)}
+.feat h3{font-size:clamp(28px,1.2rem + 2.4vw,48px)}
+.grid{gap:clamp(14px,2vw,24px)}
+@media(max-width:640px){
+  .jhero,.tools,.wrap#featwrap,.jhero~.wrap{padding-inline:20px}
+  .jhero{padding-block:40px 22px}
+  .jhero h1{font-size:clamp(40px,13vw,60px)}
+  .jhero .tag{margin-top:12px;font-size:17px}
+  .tools{gap:12px;padding-bottom:20px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-inline:20px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;scroll-snap-align:start}
+  .card .ct{padding:16px 18px 20px;gap:8px}
+  .sec-t{margin-bottom:14px}
+  .soon li{padding:14px 16px}
+}
+@media(max-width:340px){.jhero,.tools,.jhero~.wrap{padding-inline:18px}.chips{margin-inline:-18px;padding-inline:18px}}
