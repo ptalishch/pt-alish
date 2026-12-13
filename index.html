@@ -386,6 +386,17 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 #burger[aria-expanded="true"] span:nth-child(3){transform:rotate(-45deg)}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){#burger span::before,#burger span::after{transition:none}}
+/* Sporty menu icon (14 Dec, user's reference): three slanted thick bars like speed stripes; morphs to an X when open */
+@media(max-width:760px){
+#burger span{height:4px;border-radius:2px;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease,width .3s ease,left .3s ease}
+#burger span::before,#burger span::after{display:none}
+#burger span:nth-child(1){left:17px;width:21px;transform:translateY(-8px) skewX(-28deg)}
+#burger span:nth-child(2){left:12px;width:26px;transform:skewX(-28deg)}
+#burger span:nth-child(3){left:10px;width:22px;transform:translateY(8px) skewX(-28deg)}
+#burger[aria-expanded="true"] span:nth-child(1){left:12px;width:24px;transform:rotate(45deg)}
+#burger[aria-expanded="true"] span:nth-child(2){opacity:0;transform:skewX(-28deg) scaleX(.3)}
+#burger[aria-expanded="true"] span:nth-child(3){left:12px;width:24px;transform:rotate(-45deg)}
+}
 /* Journal link (goes to the Fitness Journal pages): open-book icon */
 nav .twm{white-space:nowrap;flex:none}
 @media(min-width:1021px) and (max-width:1120px){nav{gap:10px!important}.logo{font-size:20px}.links a{padding-inline:6px!important;font-size:13.5px!important}#menu a[href="journal/"]{padding-inline:6px!important;font-size:13.5px!important}.links a:hover::before,.links a.on::before{width:16px!important;background-size:16px 16px!important;margin-right:4px!important}nav .btn{padding:0 14px}}
