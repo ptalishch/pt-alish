@@ -121,7 +121,7 @@
       try {
         const r = await fetch(brevo + (brevo.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body: data });
         const j = await r.json().catch(() => ({}));
-        if (r.ok && j.success !== false) { nl.reset(); say(nlMsg, 'Almost done! Check your inbox and click the confirmation link to start receiving new articles.', true); }
+        if (r.ok && j.success !== false) { nl.reset(); say(nlMsg, 'Almost done! Check your inbox and click the confirmation link to start receiving new articles. If you don\'t see our confirmation email, please check your spam or junk folder.', true); }
         else say(nlMsg, (j.message || 'Something went wrong. Please try again in a moment.'));
       } catch (err) { say(nlMsg, 'Could not connect. Please check your internet connection and try again.'); }
       busy(nl, false, 'Subscribe');
