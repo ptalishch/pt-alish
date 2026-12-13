@@ -175,3 +175,102 @@ img,svg{max-width:100%}
 .box.learn .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .cta-btn.ghost{background:transparent;color:var(--ink);border:2px solid currentColor}
 .box.learn .slogan-line{letter-spacing:.08em}
+
+/* =========================================================
+   RESPONSIVE ARTICLE LAYOUT (desktop / tablet / mobile)
+   Desktop ≥1024px · Tablet 641–1023px · Mobile ≤640px
+   ========================================================= */
+.prose img,.prose svg,.acover img{max-width:100%;height:auto}
+.prose{overflow-wrap:break-word}
+.prose h2{scroll-margin-top:90px}
+
+/* Desktop: centred article column (~800px); on wide screens the share/contents panel sits beside it */
+@media(min-width:1024px){
+  .ahead>*{max-width:800px}
+  .ahead{padding-block:72px 28px}
+  .ahead h1{font-size:clamp(40px,3.4vw,48px);line-height:1.05;margin:14px 0 18px}
+  .ahead .dek{font-size:20px;line-height:1.6}
+  .acover img:not(.natural){aspect-ratio:16/9}
+  .alayout{grid-template-columns:minmax(0,800px);justify-content:center;gap:40px;padding-block:44px 48px}
+  .ahead,.ahead+.wrap{max-width:calc(800px + 2*max(5vw,18px))}
+  .aside{order:1;position:static}.aside .tocbox{display:none}
+  .prose{max-width:800px;font-size:18px;line-height:1.7}
+  .prose h2{font-size:clamp(28px,2.4vw,32px);line-height:1.12;margin:56px 0 18px}
+  .prose h3{font-size:clamp(21px,1.7vw,24px);line-height:1.3;margin:34px 0 10px}
+  .prose p{margin:0 0 20px}
+  .prose figure,.prose .tbl,.mvf,.video{margin:36px 0}
+}
+@media(min-width:1200px){
+  .ahead,.alayout,.ahead+.wrap{max-width:calc(800px + 260px + 64px + 2*max(5vw,18px))}
+  .alayout{grid-template-columns:minmax(0,800px) 260px;gap:64px}
+  .aside{order:0;position:sticky}.aside .tocbox{display:block}
+}
+
+/* Tablet: one centred column, sizes between desktop and mobile */
+@media(min-width:641px) and (max-width:1023px){
+  .ahead>*,.alayout>*{max-width:720px;margin-inline:auto}
+  .ahead{padding-block:56px 24px}
+  .ahead .crumb,.ahead .meta,.ahead h1,.ahead .dek{max-width:720px;margin-inline:auto}
+  .ahead h1{font-size:clamp(34px,4.6vw,40px);line-height:1.06;margin-block:12px 16px}
+  .ahead .dek{font-size:19px;line-height:1.55}
+  .ahead+.wrap .acover{max-width:860px;margin-inline:auto}
+  .acover img:not(.natural){aspect-ratio:16/9}
+  .alayout{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:32px 40px}
+  .prose{font-size:17px;line-height:1.65}
+  .prose h2{font-size:clamp(25px,3.3vw,28px);line-height:1.12;margin:46px 0 14px}
+  .prose h3{font-size:clamp(20px,2.6vw,22px);line-height:1.3;margin:28px 0 8px}
+  .prose p{margin:0 0 18px}
+  .aside{order:1}
+}
+
+/* Mobile: full-width column, 20px side padding, tighter spacing */
+@media(max-width:640px){
+  .ahead,.ahead+.wrap,.alayout,.related{padding-inline:20px}
+  .ahead{padding-block:32px 16px}
+  .crumb{font-size:13.5px;margin-bottom:14px}
+  .ahead h1{font-size:clamp(28px,8.6vw,34px);line-height:1.08;margin:10px 0 12px}
+  .ahead .dek{font-size:17px;line-height:1.55;margin-bottom:16px}
+  .acover{border-radius:12px}
+  .acover img:not(.natural){aspect-ratio:16/9}
+  .alayout{gap:24px;padding-block:22px 28px}
+  .prose{font-size:16.5px;line-height:1.6}
+  .prose h2{font-size:clamp(23px,6.6vw,26px);line-height:1.15;margin:36px 0 12px}
+  .prose h3{font-size:clamp(19px,5.4vw,21px);line-height:1.3;margin:24px 0 6px}
+  .prose p{margin:0 0 15px}
+  .prose ul,.prose ol{margin-bottom:16px}
+  .prose li{margin-bottom:6px}
+  .prose figure,.mvf,.video{margin:24px 0}
+  .prose figcaption{font-size:13px;padding:10px 12px}
+  .box{margin:22px 0;padding:18px}
+  .box.ex{padding-left:16px}
+  .mvf div{padding:16px}
+  .acta{margin-top:32px;padding:22px}
+  .aside{order:1}
+  .related{padding-bottom:48px}
+  /* tables become stacked comparison cards */
+  .prose .tbl{border:0;overflow:visible}
+  .prose table,.prose thead,.prose tbody,.prose tr,.prose td{display:block;min-width:0;width:auto}
+  .prose thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .prose tr{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 12px;overflow:hidden}
+  .prose td{border:0;border-bottom:1px solid var(--line);padding:10px 14px;display:grid;grid-template-columns:42% 1fr;gap:10px}
+  .prose td:last-child{border-bottom:0}
+  .prose td::before{content:attr(data-label);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+  .prose td:first-child{display:block;background:#fff;color:#0b0b0b;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+  .prose td:first-child::before{content:none}
+}
+
+/* Comfortable tap targets everywhere (≥44×44px) */
+.share a,.share button{min-height:44px;min-width:44px}
+.jnav a{min-height:44px;display:inline-flex;align-items:center}
+.cta-btn{min-height:48px}
+.chip,.chips button{min-height:44px}
+.sec-t a,.jf a{display:inline-block;padding-block:13px;margin-block:-13px}
+.toc a{display:block;padding-block:3px}
+@media(max-width:1023px){
+  .crumb a,.refs a{display:inline-block;padding-block:11px;margin-block:-11px}
+}
+@media(max-width:340px){
+  .ahead,.ahead+.wrap,.alayout,.related{padding-inline:18px}
+  .jnav a{padding-inline:8px;font-size:14px}
+}
+@media(max-width:360px){.jlogo{font-size:17px}.jlogo span{margin:0 7px}.jlogo .bar{width:12px}.jlogo span{flex:none}}

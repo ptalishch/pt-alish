@@ -46,6 +46,11 @@
     const slug = document.body.dataset.slug, me = PUB.find(p => p.slug === slug);
     // reading time from the article text (about 220 words a minute)
     const mins = Math.max(1, Math.round(art.innerText.trim().split(/\s+/).length / 220));
+    // tables: label each cell with its column heading (used by the stacked mobile layout)
+    document.querySelectorAll('.prose table').forEach(t => {
+      const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+      t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (heads[i]) td.setAttribute('data-label', heads[i]); }));
+    });
     document.querySelectorAll('[data-rt]').forEach(el => el.textContent = `${mins} min read`);
     // table of contents + highlight
     const toc = document.getElementById('toc');
