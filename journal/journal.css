@@ -382,4 +382,5 @@ img,svg{max-width:100%}
 .jforms .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 @media(max-width:640px){.jforms{padding-inline:20px}.jform{padding-inline:0}.jform-box{padding:20px 18px}.jf-inline{flex-direction:column}.jbtn{width:100%}.jf-form .row2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.jbtn,.jf-more summary::before{transition:none}}
+@media(min-width:900px){.jforms{grid-template-columns:1fr 1fr;align-items:stretch;max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px);box-sizing:border-box}.jforms>.jform{padding-inline:0;max-width:none;margin:0}.jforms .jform-box{max-width:none;height:100%;box-sizing:border-box}}
 .jforms [hidden]{display:none!important}
