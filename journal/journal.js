@@ -98,14 +98,18 @@
     const box = document.getElementById('jforms'), cfg = window.JOURNAL_FORMS || {};
     if (!box) return;
     const brevo = (cfg.brevoFormUrl || '').trim(), fs = (cfg.formspreeId || '').trim();
-    if (!/^https:\/\/[a-z0-9-]+\.sibforms\.com\/serve\//i.test(brevo) || !/^[A-Za-z0-9]{6,12}$/.test(fs)) return; // not connected yet: stay hidden
+    const hasNl = /^https:\/\/[a-z0-9-]+\.sibforms\.com\/serve\//i.test(brevo), hasSg = /^[A-Za-z0-9]{6,12}$/.test(fs);
+    if (!hasNl && !hasSg) return; // not connected yet: stay hidden
     box.hidden = false;
+    // each section only shows once its own provider is connected
+    document.getElementById('newsletter').hidden = !hasNl;
+    document.getElementById('suggest').hidden = !hasSg;
     const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
     const say = (el, msg, ok) => { el.textContent = msg; el.className = 'fmsg ' + (ok ? 'ok' : 'err'); };
     const busy = (f, on, label) => { const b = f.querySelector('button[type=submit]'); b.disabled = on; if (label) b.textContent = label; };
 
     const nl = document.getElementById('nl-form'), nlMsg = document.getElementById('nl-msg');
-    nl.addEventListener('submit', async e => {
+    if (hasNl) nl.addEventListener('submit', async e => {
       e.preventDefault();
       const email = nl.EMAIL.value.trim();
       nl.EMAIL.setAttribute('aria-invalid', !emailOk(email));
@@ -124,7 +128,7 @@
     });
 
     const sg = document.getElementById('sg-form'), sgMsg = document.getElementById('sg-msg');
-    sg.addEventListener('submit', async e => {
+    if (hasSg) sg.addEventListener('submit', async e => {
       e.preventDefault();
       const topic = sg.topic.value.trim(), email = sg.email.value.trim();
       sg.topic.setAttribute('aria-invalid', topic.length < 3);

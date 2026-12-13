@@ -378,3 +378,4 @@ img,svg{max-width:100%}
 @media(max-width:640px){.jform{padding-inline:20px}.jform-news .jform-in{padding:22px 18px}.jf-form .row2{grid-template-columns:1fr}.jbtn{justify-self:stretch;width:100%}.jform-idea .jf-form{padding:18px}}
 @media(max-width:340px){.jform{padding-inline:18px}}
 @media(prefers-reduced-motion:reduce){.jbtn{transition:none}}
+.jforms [hidden]{display:none!important}
