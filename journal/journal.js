@@ -31,7 +31,7 @@
       featWrap.hidden = !!t || cat !== 'All';
       list.innerHTML = pubs.length ? pubs.map(card).join('') : `<p class="empty">No published articles match yet${soons.length ? ', but some are coming soon below' : ''}.</p>`;
       count.textContent = `${pubs.length} article${pubs.length === 1 ? '' : 's'}`;
-      soon.innerHTML = soons.map(p => `<li><small>${esc(p.category)} · Coming soon</small><b>${esc(p.title)}</b></li>`).join('') || '<li class="empty">Nothing else in this category yet.</li>';
+      soon.innerHTML = soons.map(p => `<li><small>${esc(p.category)} · Coming soon</small><b>${esc(p.title)}</b>${p.requestedBy ? `<em class="req">Suggested by: <strong>${esc(p.requestedBy)}</strong></em>` : ''}</li>`).join('') || '<li class="empty">Nothing else in this category yet.</li>';
       reveal(document);
     };
     chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.cat; chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); render(); });
@@ -68,7 +68,7 @@
       rel.innerHTML = others.map(card).join('');
       const nextSoon = SOON.filter(p => p.category === me?.category).slice(0, 2);
       const ns = document.getElementById('related-soon');
-      if (ns && nextSoon.length) ns.innerHTML = nextSoon.map(p => `<li><small>${esc(p.category)} · Coming soon</small><b>${esc(p.title)}</b></li>`).join('');
+      if (ns && nextSoon.length) ns.innerHTML = nextSoon.map(p => `<li><small>${esc(p.category)} · Coming soon</small><b>${esc(p.title)}</b>${p.requestedBy ? `<em class="req">Suggested by: <strong>${esc(p.requestedBy)}</strong></em>` : ''}</li>`).join('');
     }
     // sharing
     const url = location.href.split('#')[0], title = document.title;

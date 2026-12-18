@@ -455,3 +455,5 @@ img,svg{max-width:100%}
 .fmsg.thanks strong{display:block;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
 .fmsg.thanks span{display:block;font-weight:500;font-size:14px;line-height:1.5}
 .jf-more[open]~.small,.jf-more[open]+.small{margin-top:6px}
+.soon .req{font-style:normal;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-top:1px solid #333;padding-top:8px;margin-top:2px}
+.soon .req strong{color:#f4f4f2;font-weight:800}

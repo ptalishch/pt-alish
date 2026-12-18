@@ -24,12 +24,6 @@ window.JOURNAL_POSTS = [
   { slug: 'how-muscle-growth-works', title: 'How Does Muscle Growth Actually Work?', category: 'Training Science', minutes: 7, date: '2026-12-13', published: true,
     excerpt: 'From muscle protein synthesis to mechanical tension: the science of hypertrophy explained simply, with what it means for your training.',
     cover: 'img/how-muscle-growth-works.jpg' },
-  { title: 'What Happens to Your Body When You Stop Exercising?', category: 'Fitness Fundamentals' },
-  { title: 'Why Is Strength Training Important?', category: 'Muscle & Strength' },
-  { title: 'How Much Protein Do You Really Need?', category: 'Nutrition' },
-  { title: 'Calories Explained', category: 'Nutrition' },
-  { title: 'How Does Fat Loss Actually Work?', category: 'Fat Loss' },
-  { title: 'Why Is Sleep Important for Muscle Growth?', category: 'Recovery & Health' },
-  { title: 'Progressive Overload Explained', category: 'Training Science' },
-  { title: 'Why Do We Need Recovery?', category: 'Recovery & Health' }
+  { title: 'Pyramid Training: Which Pyramid Builds the Most Muscle?', category: 'Training Science' },
+  { title: 'Min-Maxing Set Frequency: How to Get Maximum Growth from Fewer Sets', category: 'Training Science', requestedBy: 'Simon' }
 ];
