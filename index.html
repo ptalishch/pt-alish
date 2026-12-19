@@ -399,15 +399,16 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 /* Journal link (goes to the Fitness Journal pages): open-book icon */
 nav .twm{white-space:nowrap;flex:none}
-@media(min-width:1021px) and (max-width:1120px){nav{gap:10px!important}.logo{font-size:20px}.links a{padding-inline:6px!important;font-size:13.5px!important}#menu a[href="journal/"]{padding-inline:6px!important;font-size:13.5px!important}.links a:hover::before,.links a.on::before{width:16px!important;background-size:16px 16px!important;margin-right:4px!important}nav .btn{padding:0 14px}}
-@media(min-width:1021px) and (max-width:1240px){nav{gap:14px}.links{gap:0}.links a{padding-inline:8px!important;font-size:14px}#menu a[href="journal/"]{font-size:14px!important;padding-inline:8px!important}.links a:hover::before,.links a.on::before{width:18px;background-size:18px 18px;margin-right:5px}}
+@media(min-width:1021px) and (max-width:1120px){nav{gap:10px!important}.logo{font-size:20px}.links a{padding-inline:6px!important;font-size:13.5px!important}#menu a[href="journal/"],#menu a[href="clients/"]{padding-inline:6px!important;font-size:13.5px!important}.links a:hover::before,.links a.on::before{width:16px!important;background-size:16px 16px!important;margin-right:4px!important}nav .btn{padding:0 14px}}
+@media(min-width:1021px) and (max-width:1240px){nav{gap:14px}.links{gap:0}.links a{padding-inline:8px!important;font-size:14px}#menu a[href="journal/"],#menu a[href="clients/"]{font-size:14px!important;padding-inline:8px!important}.links a:hover::before,.links a.on::before{width:18px;background-size:18px 18px;margin-right:5px}}
 .links a[href="journal/"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M12%206.5C10%205%207%204.5%203%204.8v13.4c4-.3%207%20.2%209%201.8%202-1.6%205-2.1%209-1.8V4.8c-4-.3-7%20.2-9%201.7Z%22/%3E%3Cpath%20d%3D%22M12%206.5V20%22/%3E%3C/svg%3E")}
-#menu a[href="journal/"]{display:flex!important;align-items:center;gap:16px;min-height:56px;padding:12px 16px!important;font-size:19px!important;font-weight:500;color:#fff!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important}
-@media(max-width:760px){#menu a[href="journal/"]::before{display:block!important;width:24px!important;height:24px!important;margin:0!important;background-size:24px 24px!important;opacity:.85!important;transform:none}}
-@media(min-width:761px){#menu a[href="journal/"]{display:inline-flex!important;min-height:0;padding:8px 10px!important;font-size:15px!important;font-weight:400;gap:0;border-radius:999px!important}#menu a[href="journal/"]:hover{box-shadow:inset 0 0 0 1.5px #8a8a8a,inset 0 0 0 4px #0b0b0b,inset 0 0 0 5px #8a8a8a!important}}
-@media(min-width:1021px) and (max-width:1240px){#menu a[href="journal/"]{font-size:14px!important;padding-inline:8px!important}}
-@media(min-width:1021px) and (max-width:1120px){#menu a[href="journal/"]{font-size:13.5px!important;padding-inline:6px!important}}
-@media(min-width:761px) and (max-width:1020px){#menu a[href="journal/"]{font-size:14px!important;padding:8px 10px!important}}
+.links a[href="clients/"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke-width=%221.5%22%3E%3Crect%20x=%225%22%20y=%224%22%20width=%2214%22%20height=%2217%22%20rx=%222%22/%3E%3Cpath%20d=%22M9%204V2.8h6V4%22/%3E%3Cpath%20d=%22M8.5%2010h7M8.5%2013.5h7M8.5%2017h4%22/%3E%3C/svg%3E")}
+#menu a[href="journal/"],#menu a[href="clients/"]{display:flex!important;align-items:center;gap:16px;min-height:56px;padding:12px 16px!important;font-size:19px!important;font-weight:500;color:#fff!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important}
+@media(max-width:760px){#menu a[href="journal/"]::before,#menu a[href="clients/"]::before{display:block!important;width:24px!important;height:24px!important;margin:0!important;background-size:24px 24px!important;opacity:.85!important;transform:none}}
+@media(min-width:761px){#menu a[href="journal/"],#menu a[href="clients/"]{display:inline-flex!important;min-height:0;padding:8px 10px!important;font-size:15px!important;font-weight:400;gap:0;border-radius:999px!important}#menu a[href="journal/"]:hover,#menu a[href="clients/"]:hover{box-shadow:inset 0 0 0 1.5px #8a8a8a,inset 0 0 0 4px #0b0b0b,inset 0 0 0 5px #8a8a8a!important}}
+@media(min-width:1021px) and (max-width:1240px){#menu a[href="journal/"],#menu a[href="clients/"]{font-size:14px!important;padding-inline:8px!important}}
+@media(min-width:1021px) and (max-width:1120px){#menu a[href="journal/"],#menu a[href="clients/"]{font-size:13.5px!important;padding-inline:6px!important}}
+@media(min-width:761px) and (max-width:1020px){#menu a[href="journal/"],#menu a[href="clients/"]{font-size:14px!important;padding:8px 10px!important}}
 
 /* footer links with line-art icons (same as the Journal footer) */
 footer .f-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
@@ -415,6 +416,7 @@ footer .f-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px
 footer .f-links a::before{content:"";width:20px;height:20px;flex:none;background:center/20px 20px no-repeat}
 footer .f-links .f-home::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2.5%2011.2%2012%203l9.5%208.2%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M4.8%209.4V21h14.4V9.4%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.6h10.8%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%227.8%22%20y%3D%2212.6%22%20width%3D%221.8%22%20height%3D%226%22%20rx%3D%22.5%22%20fill%3D%22%23fff%22%20stroke-width%3D%22.6%22%2F%3E%3Crect%20x%3D%2214.4%22%20y%3D%2212.6%22%20width%3D%221.8%22%20height%3D%226%22%20rx%3D%22.5%22%20fill%3D%22%23fff%22%20stroke-width%3D%22.6%22%2F%3E%3Crect%20x%3D%229.9%22%20y%3D%2213.6%22%20width%3D%221.1%22%20height%3D%224%22%20rx%3D%22.4%22%20fill%3D%22%23fff%22%20stroke-width%3D%22.5%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2213.6%22%20width%3D%221.1%22%20height%3D%224%22%20rx%3D%22.4%22%20fill%3D%22%23fff%22%20stroke-width%3D%22.5%22%2F%3E%3C%2Fsvg%3E")}
 footer .f-links .f-jr::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M12%206.5C10%205%207%204.5%203%204.8v13.4c4-.3%207%20.2%209%201.8%202-1.6%205-2.1%209-1.8V4.8c-4-.3-7%20.2-9%201.7Z%22/%3E%3Cpath%20d%3D%22M12%206.5V20%22/%3E%3C/svg%3E")}
+footer .f-links .f-cl::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke-width=%221.5%22%3E%3Crect%20x=%225%22%20y=%224%22%20width=%2214%22%20height=%2217%22%20rx=%222%22/%3E%3Cpath%20d=%22M9%204V2.8h6V4%22/%3E%3Cpath%20d=%22M8.5%2010h7M8.5%2013.5h7M8.5%2017h4%22/%3E%3C/svg%3E")}
 footer .f-links .f-wa::before{content:none}
 footer .f-links .f-wa svg{width:20px;height:20px;fill:#7BE8A4;flex:none}
 footer .f-links a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -436,6 +438,7 @@ footer .wrap{align-items:center}
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a href="journal/">Journal</a>
+      <a href="clients/">Clients</a>
     </div>
     <a class="btn wa twm" data-msg="Hey Alish! I&#39;m interested in training with you. I&#39;d love to know more about your coaching." target="_blank" rel="noopener" aria-label="Get started on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>GET STARTED</a>
     <button id="burger" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -631,7 +634,7 @@ footer .wrap{align-items:center}
 <footer>
   <div class="wrap">
     <span>© 2026 PT Alish · Personal training in Copenhagen and online</span>
-    <span class="f-links"><a class="f-home" href="#home">Website</a><a class="f-jr" href="journal/">Fitness Journal</a><a class="f-wa wa" data-msg="Hi Alish, I have a question about personal training." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></span>
+    <span class="f-links"><a class="f-home" href="#home">Website</a><a class="f-jr" href="journal/">Fitness Journal</a><a class="f-cl" href="clients/">Clients</a><a class="f-wa wa" data-msg="Hi Alish, I have a question about personal training." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></span>
   </div>
 </footer>
 
