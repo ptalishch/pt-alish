@@ -679,12 +679,12 @@ document.getElementById('svcs').innerHTML = svcs.map(([i,t,d]) =>
   `<div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const plans = [
-  ['Single session','Perfect for beginners or anyone wanting to try personal training.',['One 60-minute personal training session','In-person training in Copenhagen','Movement and goal assessment','Personalised training recommendations'],'299','DKK',false],
-  ['10-session package','For those ready to build consistency and make progress.',['Ten 60-minute personal training sessions','Personalised workout plan','Basic nutrition guidance','Progress tracking and check-ins','Individual coaching and support'],'2,999','DKK',true],
+  ['Single session','Perfect for beginners or anyone wanting to try personal training.',['One 60-minute personal training session','In-person training in Copenhagen','Movement and goal assessment','Personalised training recommendations'],'299','DKK / session',false],
+  ['12-session package','Best for 3x a week for a month.',['Twelve 60-minute personal training sessions','Personalised workout plan','Basic nutrition guidance','Progress tracking and check-ins','Individual coaching and support'],'3,500','DKK',true],
   ['Online coaching','Personalised fitness coaching wherever you are.',['Individual training programme','Weekly progress check-ins','Nutrition guidance','WhatsApp support','Monthly programme adjustments'],'599','DKK / month',false]
 ];
 document.getElementById('plans').innerHTML = plans.map(([t,w,li,pr,u,m]) =>
-  `<div class="plan${m?' main':''}"><h3>${t}</h3><p class="who">${w}</p><p class="price">${pr} <small>${u}</small></p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn wa${m?'':' ghost'}" data-msg="Hi Alish, I'm interested in the ${t} package. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>`).join('');
+  `<div class="plan${m?' main':''}"><h3>${t}</h3><p class="who">${w}</p><p class="price">${pr} <small>${u}</small></p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn wa${m?'':' ghost'}" data-msg="Hi Alish, I'm interested in the ${/package/i.test(t) ? t : t + ' package'}. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>`).join('');
 
 
 const WA = '4571611301';          // WhatsApp number, country code first, digits only
