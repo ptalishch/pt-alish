@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PT Alish</title>
+<title>PT Alish | Affordable Personal Trainer in Copenhagen from 299 DKK</title>
+<meta name="description" content="1:1 personal training in Copenhagen: 299 DKK per session, 12 sessions for 3,500 DKK, online coaching 599 DKK/month. First 60-min session free. Book on WhatsApp.">
 <meta name="claude:search" content="A single-page personal trainer website in black and white with a large black-and-white photo of a trainer coaching a client. Visitors read about the trainer and their certifications, browse services and training packages, and message the trainer on WhatsApp through a floating chat box with suggested questions. Minimal fitness landing page with navigation, pricing cards, a free first session offer, a calorie and macro calculator, a how-it-works section, an FAQ and contact options.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -512,7 +513,14 @@ footer .wrap{align-items:center}
       <h2>Services</h2>
       <p class="lead">Everything you need to reach your goal, available in person in Copenhagen or online.</p>
     </div>
-    <div class="grid" id="svcs"></div>
+    <div class="grid" id="svcs">
+      <div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 16h4M32 16h4M8 10h4v12H8zM28 10h4v12h-4zM12 16h16" /></svg><h3>Personal training</h3><p>One-to-one sessions in Copenhagen with coaching on technique, intensity and progression.</p></div>
+      <div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="7" y="4" width="26" height="32"/><path d="M13 13h14M13 20h14M13 27h8"/></svg><h3>Customised workout plans</h3><p>A programme written for your goal, level and equipment, at the gym or at home.</p></div>
+      <div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 36c-8 0-12-7-12-14 0-6 4-10 8-10 2 0 3 1 4 1s2-1 4-1c4 0 8 4 8 10 0 7-4 14-12 14zM20 13c0-4 2-8 6-9"/></svg><h3>Nutrition guidance</h3><p>Practical eating habits and simple targets that support your training, without strict diets.</p></div>
+      <div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 30c4-8 8-12 12-12l2-10h6l-2 8c6 0 10 6 10 14z"/></svg><h3>Muscle building</h3><p>Structured strength training to add lean muscle and get measurably stronger.</p></div>
+      <div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 4c6 8 12 14 12 21a12 12 0 0 1-24 0c0-7 6-13 12-21z"/></svg><h3>Fat loss</h3><p>Training and nutrition combined to lose fat steadily and keep it off.</p></div>
+      <div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="12" r="6"/><path d="M8 36c0-7 5-12 12-12s12 5 12 12"/></svg><h3>Fitness coaching</h3><p>Online check-ins, accountability and plan updates wherever you are.</p></div>
+    </div>
   </div>
 </section>
 
@@ -579,7 +587,11 @@ footer .wrap{align-items:center}
       <h2>Packages</h2>
       <p class="lead">Simple, affordable ways to start your fitness journey. Whether you want to build muscle, lose fat or improve your overall fitness, I'll help you get started. Not sure which package is right for you? Contact me on WhatsApp for a free consultation.</p>
     </div>
-    <div class="plans" id="plans"></div>
+    <div class="plans" id="plans">
+      <div class="plan"><h3>Single session</h3><p class="who">Perfect for beginners or anyone wanting to try personal training.</p><p class="price">299 <small>DKK / session</small></p><ul><li>One 60-minute personal training session</li><li>In-person training in Copenhagen</li><li>Movement and goal assessment</li><li>Personalised training recommendations</li></ul><a class="btn wa ghost" data-msg="Hi Alish, I'm interested in the Single session package. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>
+      <div class="plan main"><h3>12-session package</h3><p class="who">Best for 3x a week for a month.</p><p class="price">3,500 <small>DKK</small></p><ul><li>Twelve 60-minute personal training sessions</li><li>Personalised workout plan</li><li>Basic nutrition guidance</li><li>Progress tracking and check-ins</li><li>Individual coaching and support</li></ul><a class="btn wa" data-msg="Hi Alish, I'm interested in the 12-session package. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>
+      <div class="plan"><h3>Online coaching</h3><p class="who">Personalised fitness coaching wherever you are.</p><p class="price">599 <small>DKK / month</small></p><ul><li>Individual training programme</li><li>Weekly progress check-ins</li><li>Nutrition guidance</li><li>WhatsApp support</li><li>Monthly programme adjustments</li></ul><a class="btn wa ghost" data-msg="Hi Alish, I'm interested in the Online coaching package. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>
+    </div>
     <p class="lead" style="margin-top:28px">All packages are designed around your individual goals, experience and fitness level. Get in touch to find the right starting point.</p>
   </div>
 </section>
@@ -659,33 +671,7 @@ footer .wrap{align-items:center}
 
 <script>
 {
-const ic = {
-  pt:'<path d="M4 16h4M32 16h4M8 10h4v12H8zM28 10h4v12h-4zM12 16h16" />',
-  plan:'<rect x="7" y="4" width="26" height="32"/><path d="M13 13h14M13 20h14M13 27h8"/>',
-  food:'<path d="M20 36c-8 0-12-7-12-14 0-6 4-10 8-10 2 0 3 1 4 1s2-1 4-1c4 0 8 4 8 10 0 7-4 14-12 14zM20 13c0-4 2-8 6-9"/>',
-  muscle:'<path d="M6 30c4-8 8-12 12-12l2-10h6l-2 8c6 0 10 6 10 14z"/>',
-  fat:'<path d="M20 4c6 8 12 14 12 21a12 12 0 0 1-24 0c0-7 6-13 12-21z"/>',
-  coach:'<circle cx="20" cy="12" r="6"/><path d="M8 36c0-7 5-12 12-12s12 5 12 12"/>'
-};
-const svcs = [
-  ['pt','Personal training','One-to-one sessions in Copenhagen with coaching on technique, intensity and progression.'],
-  ['plan','Customised workout plans','A programme written for your goal, level and equipment, at the gym or at home.'],
-  ['food','Nutrition guidance','Practical eating habits and simple targets that support your training, without strict diets.'],
-  ['muscle','Muscle building','Structured strength training to add lean muscle and get measurably stronger.'],
-  ['fat','Fat loss','Training and nutrition combined to lose fat steadily and keep it off.'],
-  ['coach','Fitness coaching','Online check-ins, accountability and plan updates wherever you are.']
-];
-document.getElementById('svcs').innerHTML = svcs.map(([i,t,d]) =>
-  `<div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
-
-const plans = [
-  ['Single session','Perfect for beginners or anyone wanting to try personal training.',['One 60-minute personal training session','In-person training in Copenhagen','Movement and goal assessment','Personalised training recommendations'],'299','DKK / session',false],
-  ['12-session package','Best for 3x a week for a month.',['Twelve 60-minute personal training sessions','Personalised workout plan','Basic nutrition guidance','Progress tracking and check-ins','Individual coaching and support'],'3,500','DKK',true],
-  ['Online coaching','Personalised fitness coaching wherever you are.',['Individual training programme','Weekly progress check-ins','Nutrition guidance','WhatsApp support','Monthly programme adjustments'],'599','DKK / month',false]
-];
-document.getElementById('plans').innerHTML = plans.map(([t,w,li,pr,u,m]) =>
-  `<div class="plan${m?' main':''}"><h3>${t}</h3><p class="who">${w}</p><p class="price">${pr} <small>${u}</small></p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn wa${m?'':' ghost'}" data-msg="Hi Alish, I'm interested in the ${/package/i.test(t) ? t : t + ' package'}. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>`).join('');
-
+// services and prices are written directly in the HTML above, so Google and AI tools can read them
 
 const WA = '4571611301';          // WhatsApp number, country code first, digits only
 const IG = 'ptalsh.dk';           // Instagram handle
