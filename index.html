@@ -70,7 +70,6 @@ nav .btn{margin-inline-start:auto}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(32px,5vw,72px)}
 .hero p.lead{margin-block:24px 32px}
 .hero .from{margin-top:18px;font-size:clamp(20px,2vw,26px);font-weight:750;line-height:1.25}
-.hero .from small{display:block;margin-top:4px;font-size:15px;font-weight:400;color:var(--mute)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:36px;font-size:15px;color:var(--mute)}
 .tags span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--ink);margin-right:8px;vertical-align:2px}
@@ -126,6 +125,7 @@ nav .btn{margin-inline-start:auto}
 .plan.main .btn{background:var(--inv);color:var(--ink);border-color:var(--inv)}
 .plan .who{font-size:15px;opacity:.7;margin-top:6px}
 .price{font-size:40px;font-weight:850;font-stretch:78%;margin:28px 0 4px;line-height:1}
+.fee{font-size:14px;opacity:.75;margin-top:8px}
 .price small{font-size:15px;font-weight:500;font-stretch:100%;opacity:.7}
 .plan ul{list-style:none;padding:0;margin:24px 0 32px;flex:1}
 .plan li{padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:16px}
@@ -457,7 +457,7 @@ footer .wrap{align-items:center}
   <div class="wrap hero">
     <div>
       <h1>Affordable personal training in Copenhagen and online</h1>
-      <p class="from">From 299 DKK per session <small>Gym entry not included</small></p>
+      <p class="from">From 299 DKK per session</p>
       <p class="lead">One-to-one coaching built around your goals, your schedule and your body. Get stronger, lose fat or build muscle with a plan that actually fits your life.</p>
       <div class="cta">
         <a class="btn wa twm" data-msg="Hey Alish! I&#39;m interested in training with you. I&#39;d love to know more about your coaching." target="_blank" rel="noopener" aria-label="Get started on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>GET STARTED</a>
@@ -599,8 +599,8 @@ footer .wrap{align-items:center}
       <p class="lead">Simple, affordable ways to start your fitness journey. Whether you want to build muscle, lose fat or improve your overall fitness, I'll help you get started. Not sure which package is right for you? Contact me on WhatsApp for a free consultation.</p>
     </div>
     <div class="plans" id="plans">
-      <div class="plan"><h3>Single session</h3><p class="who">Perfect for beginners or anyone wanting to try personal training.</p><p class="price">299 <small>DKK / session</small></p><ul><li>One 60-minute personal training session</li><li>In-person training in Copenhagen</li><li>Movement and goal assessment</li><li>Personalised training recommendations</li></ul><a class="btn wa ghost" data-msg="Hi Alish, I'm interested in the Single session package. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>
-      <div class="plan main"><h3>12-session package</h3><p class="who">Best for 3x a week for a month.</p><p class="price">3,500 <small>DKK</small></p><ul><li>Twelve 60-minute personal training sessions</li><li>Personalised workout plan</li><li>Basic nutrition guidance</li><li>Progress tracking and check-ins</li><li>Individual coaching and support</li></ul><a class="btn wa" data-msg="Hi Alish, I'm interested in the 12-session package. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>
+      <div class="plan"><h3>Single session</h3><p class="who">Perfect for beginners or anyone wanting to try personal training.</p><p class="price">299 <small>DKK / session</small></p><p class="fee">Gym entry not included</p><ul><li>One 60-minute personal training session</li><li>In-person training in Copenhagen</li><li>Movement and goal assessment</li><li>Personalised training recommendations</li></ul><a class="btn wa ghost" data-msg="Hi Alish, I'm interested in the Single session package. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>
+      <div class="plan main"><h3>12-session package</h3><p class="who">Best for 3x a week for a month.</p><p class="price">3,500 <small>DKK</small></p><p class="fee">Gym entry not included</p><ul><li>Twelve 60-minute personal training sessions</li><li>Personalised workout plan</li><li>Basic nutrition guidance</li><li>Progress tracking and check-ins</li><li>Individual coaching and support</li></ul><a class="btn wa" data-msg="Hi Alish, I'm interested in the 12-session package. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>
       <div class="plan"><h3>Online coaching</h3><p class="who">Personalised fitness coaching wherever you are.</p><p class="price">599 <small>DKK / month</small></p><ul><li>Individual training programme</li><li>Weekly progress check-ins</li><li>Nutrition guidance</li><li>WhatsApp support</li><li>Monthly programme adjustments</li></ul><a class="btn wa ghost" data-msg="Hi Alish, I'm interested in the Online coaching package. Could you tell me more?" target="_blank" rel="noopener">Ask about this on WhatsApp</a></div>
     </div>
     <p class="lead" style="margin-top:28px">All packages are designed around your individual goals, experience and fitness level. Get in touch to find the right starting point.</p>
