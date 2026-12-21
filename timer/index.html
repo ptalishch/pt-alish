@@ -366,6 +366,9 @@ document.addEventListener('visibilitychange', () => {
   tick();
 });
 
+/* ---------- Offline ---------- */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
 /* ---------- Boot ---------- */
 fillForm(store.last || { name: 'FREE SQUATS', rounds: 5, work: 60, rest: 30 });
 drawPresets();
