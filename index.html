@@ -775,6 +775,23 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
 @keyframes pbscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:560px){.promo{height:36px}.pb-i{font-size:12.5px;padding-right:40px}.pb-btn{height:26px;padding:0 10px;font-size:10px;letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){.pb-track{animation:none}}
+/* Calculator: white card */
+#calc{background:#fff;border:2px solid #0b0b0b;border-radius:24px;padding:clamp(22px,3vw,32px);gap:20px;color:#0b0b0b;color-scheme:light}
+@media(min-width:861px){#calc{align-content:space-between}#calc{--fh:58px}}
+.cgrid .disc{grid-column:1/-1;margin:0}
+#calc>div>label,#calc .cl{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#66666d;margin-bottom:8px}
+#calc input[type=number],#calc select{color:#0b0b0b;background-color:#f4f4f5;border:2px solid #d4d4d8;border-radius:12px;font-weight:700;min-height:var(--fh,52px);padding:12px 16px}
+#calc select{appearance:none;-webkit-appearance:none;padding-right:38px;text-overflow:ellipsis;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:16px}
+#calc input[type=number]:focus,#calc select:focus{border-color:#0b0b0b;box-shadow:0 0 0 3px rgba(11,11,11,.14)}
+#calc input[aria-invalid=true]{border-color:#c62828}
+#calc .err{color:#c62828}
+.gsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border:1px solid #d4d4d8;border-radius:999px;background:#f4f4f5}
+#calc .gsw label{position:relative;margin:0;cursor:pointer}
+#calc .gsw input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.gsw span{display:grid;place-items:center;min-height:40px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#52525b;transition:background .2s,color .2s}
+.gsw input:checked+span{background:#0b0b0b;color:var(--acc)}
+.gsw input:focus-visible+span{outline:3px solid #0b0b0b;outline-offset:2px}
+#calc .cnote{font-size:12.5px;font-weight:500;line-height:1.5;color:#66666d;margin:0}
 /* Gift icon on the Claim free session buttons */
 .gift{width:15px;height:15px;flex:none;fill:none!important;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .pb-btn{gap:7px}
@@ -951,39 +968,39 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
     </div>
     <div class="cgrid">
       <form id="calc" novalidate>
-        <div><label for="c-age">Age</label><input id="c-age" type="number" inputmode="numeric" min="16" max="80" step="1" placeholder="e.g. 28" required><p class="err" id="e-age"></p></div>
-        <div><label>Gender</label>
-          <div class="seg">
-            <label><input type="radio" name="c-sex" id="c-m" value="m" checked> Male</label>
-            <label><input type="radio" name="c-sex" id="c-f" value="f"> Female</label>
+        <div class="full"><span class="cl" id="l-sex">Gender</span>
+          <div class="gsw" role="radiogroup" aria-labelledby="l-sex">
+            <label><input type="radio" name="c-sex" id="c-m" value="m" checked><span>Male</span></label>
+            <label><input type="radio" name="c-sex" id="c-f" value="f"><span>Female</span></label>
           </div>
         </div>
-        <div><label for="c-h">Height (cm)</label><input id="c-h" type="number" inputmode="decimal" min="130" max="220" step="0.5" placeholder="e.g. 178" required><p class="err" id="e-h"></p></div>
-        <div><label for="c-w">Current weight (kg)</label><input id="c-w" type="number" inputmode="decimal" min="35" max="250" step="0.1" placeholder="e.g. 80" required><p class="err" id="e-w"></p></div>
-        <div class="full"><label for="c-act">Activity level</label>
+        <div><label for="c-age">Age (years)</label><input id="c-age" type="number" inputmode="numeric" min="16" max="80" step="1" value="28" required aria-describedby="e-age"><p class="err" id="e-age"></p></div>
+        <div><label for="c-h">Height (cm)</label><input id="c-h" type="number" inputmode="decimal" min="130" max="220" step="0.5" value="178" required aria-describedby="e-h"><p class="err" id="e-h"></p></div>
+        <div><label for="c-w">Weight (kg)</label><input id="c-w" type="number" inputmode="decimal" min="35" max="250" step="0.1" value="78" required aria-describedby="e-w"><p class="err" id="e-w"></p></div>
+        <div><label for="c-act">Activity level</label>
           <select id="c-act">
-            <option value="1.2">Sedentary: desk job, little exercise</option>
-            <option value="1.375">Lightly active: training 1 to 3 days a week</option>
-            <option value="1.55" selected>Moderately active: training 3 to 5 days a week</option>
-            <option value="1.725">Very active: training 6 to 7 days a week</option>
-            <option value="1.9">Extremely active: physical job plus training</option>
+            <option value="1.2">Sedentary (little exercise)</option>
+            <option value="1.375">Light (1–3 days/wk)</option>
+            <option value="1.55" selected>Moderate (3–5 days/wk)</option>
+            <option value="1.725">Very active (6–7 days/wk)</option>
+            <option value="1.9">Athlete / physical job</option>
           </select>
         </div>
-        <div class="full"><label>Fitness goal</label>
-          <div class="seg">
-            <label><input type="radio" name="c-goal" id="g-bm" value="build" checked> Build muscle</label>
-            <label><input type="radio" name="c-goal" id="g-bs" value="strength"> Build strength</label>
-            <label><input type="radio" name="c-goal" id="g-lf" value="lose"> Lose fat</label>
-            <label><input type="radio" name="c-goal" id="g-mw" value="keep"> Maintain weight</label>
-          </div>
+        <div class="full"><label for="c-goal">Goal</label>
+          <select id="c-goal">
+            <option value="build" selected>Build muscle</option>
+            <option value="strength">Build strength</option>
+            <option value="lose">Lose fat</option>
+            <option value="keep">Maintain weight</option>
+          </select>
         </div>
-        <div class="full"><button class="btn" type="submit" style="width:100%">Calculate my goals</button></div>
+        <p class="full cnote">Calculated locally in your browser using the Mifflin-St Jeor equation. No data is collected.</p>
       </form>
       <div class="res" id="res" aria-live="polite">
         <div id="r-empty" class="r-empty">
           <p class="rl">Your estimate</p>
           <p class="big">— kcal</p>
-          <p>Fill in your details and press <b>Calculate my goals</b> to see your daily calories, protein, carbohydrates and fat.</p>
+          <p>Fill in your details to see your daily calories, protein, carbohydrates and fat.</p>
         </div>
         <div id="r-out" hidden>
           <p class="rl">Estimated daily calories</p>
@@ -995,8 +1012,8 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
             <a class="btn wa" id="r-wa" target="_blank" rel="noopener" style="width:100%"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span class="wagw">Get coaching on <span class="wag">WhatsApp</span></span></a>
           </div>
         </div>
-        <p class="disc">Estimates are based on the Mifflin-St Jeor formula and general sports nutrition guidelines. They are not medical or dietary prescriptions. Consult a doctor or registered dietitian if you have a health condition, are pregnant or are under 18.</p>
       </div>
+      <p class="disc">Estimates are based on the Mifflin-St Jeor formula and general sports nutrition guidelines. They are not medical or dietary prescriptions. Consult a doctor or registered dietitian if you have a health condition, are pregnant or are under 18.</p>
     </div>
   </div>
 </section>
@@ -1293,20 +1310,18 @@ const goals = {
   lose:{f:0.80,p:2.0,t:'Lose fat',d:'about 20% below maintenance for steady fat loss'},
   keep:{f:1,p:1.6,t:'Maintain weight',d:'your estimated maintenance calories'}
 };
-cf.addEventListener('submit', e => {
-  e.preventDefault();
-  let ok = true, first = null;
+const calcRun = showErr => {
+  let ok = true;
   for (const [id, eid, lo, hi, msg] of rules) {
     const v = num(id), el = document.getElementById(id), bad = !(v >= lo && v <= hi);
-    el.setAttribute('aria-invalid', bad);
-    document.getElementById(eid).textContent = bad ? msg : '';
-    if (bad) { ok = false; first = first || el; }
+    if (showErr || !bad) { el.setAttribute('aria-invalid', bad); document.getElementById(eid).textContent = bad ? msg : ''; }
+    if (bad) ok = false;
   }
-  if (!ok) { first.focus(); return; }
+  if (!ok) return;
   const age = num('c-age'), h = num('c-h'), w = num('c-w');
   const male = document.getElementById('c-m').checked;
   const act = parseFloat(document.getElementById('c-act').value);
-  const g = goals[cf.querySelector('input[name=c-goal]:checked').value];
+  const g = goals[document.getElementById('c-goal').value];
   const bmr = 10*w + 6.25*h - 5*age + (male ? 5 : -161);
   const kcal = Math.round(bmr*act*g.f/10)*10;
   const p = Math.round(w*g.p);
@@ -1319,23 +1334,20 @@ cf.addEventListener('submit', e => {
   ];
   document.getElementById('r-kcal').textContent = kcal.toLocaleString('en');
   document.getElementById('r-sub').textContent = `${g.t}: ${g.d}. Maintenance is about ${(Math.round(bmr*act/10)*10).toLocaleString('en')} kcal.`;
-  document.getElementById('r-mac').innerHTML = mac.map(([n,gr,k,d]) =>
-    `<div class="mac"><b>${n}</b><span>${gr} <small>g / day</small></span><div class="bar"><i data-w="${Math.round(k/kcal*100)}"></i></div><em>${Math.round(k/kcal*100)}% of calories · ${d}</em></div>`
+  const old = [...document.querySelectorAll('#r-mac .bar i')].map(i => i.dataset.w);
+  document.getElementById('r-mac').innerHTML = mac.map(([n,gr,k,d], i) =>
+    `<div class="mac"><b>${n}</b><span>${gr} <small>g / day</small></span><div class="bar"><i style="width:${old[i] || 0}%" data-w="${Math.round(k/kcal*100)}"></i></div><em>${Math.round(k/kcal*100)}% of calories · ${d}</em></div>`
   ).join('');
   document.getElementById('r-wa').href = wa(`Hi Alish, I used the calculator on your website. My goal is to ${g.t.toLowerCase()} (about ${kcal} kcal, ${p} g protein a day). I'd like help with a personalised training and nutrition plan.`);
   document.getElementById('r-empty').hidden = true;
   const out = document.getElementById('r-out');
   out.hidden = false;
-  out.style.animation = 'none'; out.offsetHeight; out.style.animation = '';
   requestAnimationFrame(() => requestAnimationFrame(() => out.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%')));
-  if (innerWidth < 860) document.getElementById('res').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
-});
-for (const [id, eid] of rules) {
-  document.getElementById(id).addEventListener('input', () => {
-    document.getElementById(id).removeAttribute('aria-invalid');
-    document.getElementById(eid).textContent = '';
-  });
-}
+};
+cf.addEventListener('submit', e => { e.preventDefault(); calcRun(true); });
+cf.addEventListener('input', () => calcRun(false));
+cf.addEventListener('change', () => calcRun(true));
+calcRun(false);
 }
 
 // Active nav scroll spy
