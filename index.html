@@ -740,6 +740,23 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
 
 /* Phone menu fix: a blurred header traps the fixed full-screen menu inside the header, so turn the blur off on phones */
 @media(max-width:760px){header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0b0b0b!important}}
+
+/* ===== LIGHT YELLOW ACCENT (24 Dec). To undo, delete this whole block. ===== */
+:root{--acc:#FFE680}
+::selection{background:var(--acc);color:#0b0b0b}
+.kicker{color:var(--acc)}
+.kicker.pill i{background:var(--acc);box-shadow:0 0 0 3px rgba(255,230,128,.18)}
+.hero .from{color:var(--acc)}
+.hero-badge .pill-free{background:var(--acc)}
+.trust-item{box-shadow:inset 3px 0 0 var(--acc)}
+.free-list b{background:var(--acc)!important;color:#0b0b0b!important;border-color:var(--acc)!important}
+.plan .badge{background:var(--acc);border-color:var(--acc)}
+.fin h2 span{color:var(--acc)}
+.fin-hi strong{background:var(--acc);color:#0b0b0b}
+.big:not(.r-empty .big){color:var(--acc)}
+.links a.on{color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc),inset 0 0 0 3.5px #0b0b0b,inset 0 0 0 4.5px var(--acc)}
+@media(max-width:760px){#menu a.on{color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}}
+/* ===== END LIGHT YELLOW ACCENT ===== */
 </style>
 </head>
 <body>
