@@ -658,6 +658,20 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
 <body>
 
 <header>
+<!--promo--><style>
+.promo{display:flex;align-items:center;gap:10px;background:#FFE680;color:#0b0b0b;height:40px;padding:0 8px 0 0;overflow:hidden;font-family:inherit}
+.pb-vp{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.pb-track{display:flex;width:max-content;animation:pbscroll 26s linear infinite}
+.promo:hover .pb-track,.promo:focus-within .pb-track{animation-play-state:paused}
+.pb-i{display:inline-flex;align-items:center;gap:8px;padding-right:56px;white-space:nowrap;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.pb-i u{text-decoration-thickness:2px;text-underline-offset:3px}
+.pb-i svg{width:16px;height:16px;fill:none;stroke:#0b0b0b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pb-btn{flex:none;display:inline-flex;align-items:center;height:28px;padding:0 14px;border-radius:999px;border:0;background:#0b0b0b;color:#FFE680!important;font:inherit;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pb-btn:hover{background:#262626}
+@keyframes pbscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:560px){.promo{height:36px}.pb-i{font-size:12.5px;padding-right:40px}.pb-btn{height:26px;padding:0 10px;font-size:10px;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){.pb-track{animation:none}}
+</style><div class="promo" role="region" aria-label="Free first session offer"><div class="pb-vp"><div class="pb-track"><span class="pb-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-5.9-4.2-8.2-.4 2-1.4 3.2-2.8 3.7C12.4 7 11 4.3 8.6 2.5 8.6 6.6 5 9.4 5 14.8 5 19 8 22 12 22Z"/><path d="M12 22c-1.7 0-3-1.3-3-3.1 0-2 1.6-3 2.4-4.6.9 1.3 3.6 2.4 3.6 4.7 0 1.7-1.3 3-3 3Z"/></svg><span>Your first 60-minute personal training session is <u>100% FREE</u> &mdash; No strings attached!</span></span><span class="pb-i" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-5.9-4.2-8.2-.4 2-1.4 3.2-2.8 3.7C12.4 7 11 4.3 8.6 2.5 8.6 6.6 5 9.4 5 14.8 5 19 8 22 12 22Z"/><path d="M12 22c-1.7 0-3-1.3-3-3.1 0-2 1.6-3 2.4-4.6.9 1.3 3.6 2.4 3.6 4.7 0 1.7-1.3 3-3 3Z"/></svg><span>Your first 60-minute personal training session is <u>100% FREE</u> &mdash; No strings attached!</span></span><span class="pb-i" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-5.9-4.2-8.2-.4 2-1.4 3.2-2.8 3.7C12.4 7 11 4.3 8.6 2.5 8.6 6.6 5 9.4 5 14.8 5 19 8 22 12 22Z"/><path d="M12 22c-1.7 0-3-1.3-3-3.1 0-2 1.6-3 2.4-4.6.9 1.3 3.6 2.4 3.6 4.7 0 1.7-1.3 3-3 3Z"/></svg><span>Your first 60-minute personal training session is <u>100% FREE</u> &mdash; No strings attached!</span></span><span class="pb-i" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-5.9-4.2-8.2-.4 2-1.4 3.2-2.8 3.7C12.4 7 11 4.3 8.6 2.5 8.6 6.6 5 9.4 5 14.8 5 19 8 22 12 22Z"/><path d="M12 22c-1.7 0-3-1.3-3-3.1 0-2 1.6-3 2.4-4.6.9 1.3 3.6 2.4 3.6 4.7 0 1.7-1.3 3-3 3Z"/></svg><span>Your first 60-minute personal training session is <u>100% FREE</u> &mdash; No strings attached!</span></span></div></div><a class="pb-btn wa" data-msg="Hi Alish! I would like to claim my FREE 60-minute introductory personal training session." target="_blank" rel="noopener">Claim free session</a></div><!--/promo-->
   <nav aria-label="Main">
     <a class="logo" href="../" aria-label="PT Alish, back to top">
       <span class="lb" aria-hidden="true"><i class="bp0"></i><i class="bp1"></i><i class="bp2"></i><i class="bcol"></i><i class="bbar"></i></span>
