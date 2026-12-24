@@ -459,3 +459,6 @@ img,svg{max-width:100%}
 .soon .req strong{color:#f4f4f2;font-weight:800}
 
 .jf-links .f-cl::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke-width=%221.5%22%3E%3Crect%20x=%225%22%20y=%224%22%20width=%2214%22%20height=%2217%22%20rx=%222%22/%3E%3Cpath%20d=%22M9%204V2.8h6V4%22/%3E%3Cpath%20d=%22M8.5%2010h7M8.5%2013.5h7M8.5%2017h4%22/%3E%3C/svg%3E")}
+.jnav .n-cl::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke-width=%221.5%22%3E%3Crect%20x=%225%22%20y=%224%22%20width=%2214%22%20height=%2217%22%20rx=%222%22/%3E%3Cpath%20d=%22M9%204V2.8h6V4%22/%3E%3Cpath%20d=%22M8.5%2010h7M8.5%2013.5h7M8.5%2017h4%22/%3E%3C/svg%3E")}
+@media(max-width:520px){.jnav .n-home{font-size:0!important;gap:0!important;padding-inline:10px!important}.jnav .n-home::before{margin:0}}
+@media(max-width:390px){.jnav .n-cl{font-size:0!important;gap:0!important;padding-inline:10px!important}.jnav .n-cl::before{margin:0}}
