@@ -371,6 +371,9 @@ nav .nav-cta:hover svg{fill:var(--wa-d)}
 }
 .cert:hover{border-color:var(--line-hi)}
 .cert svg{width:38px;height:38px;flex:none;margin-top:2px}
+/* Light blue filled badge with a white tick */
+.cert svg path:first-child{fill:#3DB5FF;stroke:#3DB5FF}
+.cert svg path:last-child{stroke:#fff;stroke-width:4;stroke-linecap:round}
 .cert b{display:block;font-size:15.5px;line-height:1.3;font-weight:800;color:#fff}
 .cert span{display:block;font-size:13.5px;color:var(--mute);margin-top:3px}
 .cert .vc{
@@ -641,7 +644,7 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
 :root{--acc:#FFE680}
 ::selection{background:var(--acc);color:#0b0b0b}
 .kicker{color:var(--acc)}
-.kicker.pill i{background:var(--acc);box-shadow:0 0 0 3px rgba(255,230,128,.18)}
+.kicker.pill i{background:#25D366;box-shadow:0 0 0 3px rgba(37,211,102,.18)}
 .hero .from{color:var(--acc)}
 .hero-badge .pill-free{background:var(--acc)}
 .trust-item{box-shadow:inset 3px 0 0 var(--acc)}
@@ -649,7 +652,6 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
 .plan .badge{background:var(--acc);border-color:var(--acc)}
 .fin h2 span{color:var(--acc)}
 .fin-hi strong{background:var(--acc);color:#0b0b0b}
-.big:not(.r-empty .big){color:var(--acc)}
 .links a.on{color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc),inset 0 0 0 3.5px #0b0b0b,inset 0 0 0 4.5px var(--acc)}
 @media(max-width:760px){#menu a.on{color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}}
 /* ===== END LIGHT YELLOW ACCENT ===== */
@@ -671,6 +673,26 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
 @keyframes pbscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:560px){.promo{height:36px}.pb-i{font-size:12.5px;padding-right:40px}.pb-btn{height:26px;padding:0 10px;font-size:10px;letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){.pb-track{animation:none}}
+/* Calculator: light black card */
+#calc{background:#1c1c1c;border:2px solid #333;border-radius:24px;padding:clamp(22px,3vw,32px);gap:20px;color:#fff;color-scheme:dark}
+@media(min-width:861px){#calc{--fh:58px}.cgrid{align-items:start}.cgrid .res{min-height:502px}}
+.cgrid .disc{grid-column:1/-1;margin:0}
+#calc>div>label,#calc .cl{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b0b0b0;margin-bottom:8px}
+#calc input[type=number],#calc select{color:#fff;background-color:#292929;border:2px solid #444;border-radius:12px;font-weight:700;min-height:var(--fh,52px);padding:12px 16px}
+#calc select{appearance:none;-webkit-appearance:none;padding-right:38px;text-overflow:ellipsis;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:16px}
+#calc input[type=number]:focus,#calc select:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+#calc input::placeholder{color:#9b9b9b;font-weight:500}
+#calc input[aria-invalid=true]{border-color:#ff8a8a}
+#calc .err{color:#ff8a8a}
+.gsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border:1px solid #444;border-radius:999px;background:#292929}
+#calc .gsw label{position:relative;margin:0;cursor:pointer}
+#calc .gsw input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.gsw span{display:grid;place-items:center;min-height:40px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c4c4c4;transition:background .2s,color .2s}
+.gsw input:checked+span{background:#fff;color:#0b0b0b}
+.gsw input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+#calc .cnote{font-size:12.5px;font-weight:500;line-height:1.5;color:#b0b0b0;margin:0}
+.cgrid .big,.cgrid .r-empty .big{color:#fff}
+@media(min-width:861px) and (max-width:1120px){#calc select{font-size:14px;padding-left:12px;padding-right:32px;background-position:right 10px center}}
 /* Gift icon on the Claim free session buttons */
 .gift{width:15px;height:15px;flex:none;fill:none!important;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .pb-btn{gap:7px}
@@ -960,20 +982,22 @@ const goals = {
   lose:{f:0.80,p:2.0,t:'Lose fat',d:'about 20% below maintenance for steady fat loss'},
   keep:{f:1,p:1.6,t:'Maintain weight',d:'your estimated maintenance calories'}
 };
-cf.addEventListener('submit', e => {
-  e.preventDefault();
-  let ok = true, first = null;
+const calcRun = (showErr, all) => {
+  let ok = true, blank = false;
   for (const [id, eid, lo, hi, msg] of rules) {
     const v = num(id), el = document.getElementById(id), bad = !(v >= lo && v <= hi);
-    el.setAttribute('aria-invalid', bad);
-    document.getElementById(eid).textContent = bad ? msg : '';
-    if (bad) { ok = false; first = first || el; }
+    const none = el.value === '' && !el.validity.badInput;
+    if (none) blank = true;
+    if (none && !all) { el.removeAttribute('aria-invalid'); document.getElementById(eid).textContent = ''; }
+    else if (showErr || !bad) { el.setAttribute('aria-invalid', bad); document.getElementById(eid).textContent = bad ? msg : ''; }
+    if (bad) ok = false;
   }
-  if (!ok) { first.focus(); return; }
+  if (blank) { document.getElementById('r-out').hidden = true; document.getElementById('r-empty').hidden = false; }
+  if (!ok) return;
   const age = num('c-age'), h = num('c-h'), w = num('c-w');
   const male = document.getElementById('c-m').checked;
   const act = parseFloat(document.getElementById('c-act').value);
-  const g = goals[cf.querySelector('input[name=c-goal]:checked').value];
+  const g = goals[document.getElementById('c-goal').value];
   const bmr = 10*w + 6.25*h - 5*age + (male ? 5 : -161);
   const kcal = Math.round(bmr*act*g.f/10)*10;
   const p = Math.round(w*g.p);
@@ -986,23 +1010,20 @@ cf.addEventListener('submit', e => {
   ];
   document.getElementById('r-kcal').textContent = kcal.toLocaleString('en');
   document.getElementById('r-sub').textContent = `${g.t}: ${g.d}. Maintenance is about ${(Math.round(bmr*act/10)*10).toLocaleString('en')} kcal.`;
-  document.getElementById('r-mac').innerHTML = mac.map(([n,gr,k,d]) =>
-    `<div class="mac"><b>${n}</b><span>${gr} <small>g / day</small></span><div class="bar"><i data-w="${Math.round(k/kcal*100)}"></i></div><em>${Math.round(k/kcal*100)}% of calories · ${d}</em></div>`
+  const old = [...document.querySelectorAll('#r-mac .bar i')].map(i => i.dataset.w);
+  document.getElementById('r-mac').innerHTML = mac.map(([n,gr,k,d], i) =>
+    `<div class="mac"><b>${n}</b><span>${gr} <small>g / day</small></span><div class="bar"><i style="width:${old[i] || 0}%" data-w="${Math.round(k/kcal*100)}"></i></div><em>${Math.round(k/kcal*100)}% of calories · ${d}</em></div>`
   ).join('');
   document.getElementById('r-wa').href = wa(`Hi Alish, I used the calculator on your website. My goal is to ${g.t.toLowerCase()} (about ${kcal} kcal, ${p} g protein a day). I'd like help with a personalised training and nutrition plan.`);
   document.getElementById('r-empty').hidden = true;
   const out = document.getElementById('r-out');
   out.hidden = false;
-  out.style.animation = 'none'; out.offsetHeight; out.style.animation = '';
   requestAnimationFrame(() => requestAnimationFrame(() => out.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%')));
-  if (innerWidth < 860) document.getElementById('res').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
-});
-for (const [id, eid] of rules) {
-  document.getElementById(id).addEventListener('input', () => {
-    document.getElementById(id).removeAttribute('aria-invalid');
-    document.getElementById(eid).textContent = '';
-  });
-}
+};
+cf.addEventListener('submit', e => { e.preventDefault(); calcRun(true, true); });
+cf.addEventListener('input', () => calcRun(false));
+cf.addEventListener('change', () => calcRun(true));
+calcRun(false);
 }
 
 // Active nav scroll spy
