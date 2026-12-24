@@ -753,7 +753,6 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
 .plan .badge{background:var(--acc);border-color:var(--acc)}
 .fin h2 span{color:var(--acc)}
 .fin-hi strong{background:var(--acc);color:#0b0b0b}
-.big:not(.r-empty .big){color:var(--acc)}
 .links a.on{color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc),inset 0 0 0 3.5px #0b0b0b,inset 0 0 0 4.5px var(--acc)}
 @media(max-width:760px){#menu a.on{color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}}
 /* ===== END LIGHT YELLOW ACCENT ===== */
@@ -775,23 +774,26 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
 @keyframes pbscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:560px){.promo{height:36px}.pb-i{font-size:12.5px;padding-right:40px}.pb-btn{height:26px;padding:0 10px;font-size:10px;letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){.pb-track{animation:none}}
-/* Calculator: white card */
-#calc{background:#fff;border:2px solid #0b0b0b;border-radius:24px;padding:clamp(22px,3vw,32px);gap:20px;color:#0b0b0b;color-scheme:light}
-@media(min-width:861px){#calc{align-content:space-between}#calc{--fh:58px}}
+/* Calculator: light black card */
+#calc{background:#1c1c1c;border:2px solid #333;border-radius:24px;padding:clamp(22px,3vw,32px);gap:20px;color:#fff;color-scheme:dark}
+@media(min-width:861px){#calc{--fh:58px}.cgrid{align-items:start}.cgrid .res{min-height:502px}}
 .cgrid .disc{grid-column:1/-1;margin:0}
-#calc>div>label,#calc .cl{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#66666d;margin-bottom:8px}
-#calc input[type=number],#calc select{color:#0b0b0b;background-color:#f4f4f5;border:2px solid #d4d4d8;border-radius:12px;font-weight:700;min-height:var(--fh,52px);padding:12px 16px}
-#calc select{appearance:none;-webkit-appearance:none;padding-right:38px;text-overflow:ellipsis;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:16px}
-#calc input[type=number]:focus,#calc select:focus{border-color:#0b0b0b;box-shadow:0 0 0 3px rgba(11,11,11,.14)}
-#calc input[aria-invalid=true]{border-color:#c62828}
-#calc .err{color:#c62828}
-.gsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border:1px solid #d4d4d8;border-radius:999px;background:#f4f4f5}
+#calc>div>label,#calc .cl{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b0b0b0;margin-bottom:8px}
+#calc input[type=number],#calc select{color:#fff;background-color:#292929;border:2px solid #444;border-radius:12px;font-weight:700;min-height:var(--fh,52px);padding:12px 16px}
+#calc select{appearance:none;-webkit-appearance:none;padding-right:38px;text-overflow:ellipsis;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:16px}
+#calc input[type=number]:focus,#calc select:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+#calc input::placeholder{color:#9b9b9b;font-weight:500}
+#calc input[aria-invalid=true]{border-color:#ff8a8a}
+#calc .err{color:#ff8a8a}
+.gsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border:1px solid #444;border-radius:999px;background:#292929}
 #calc .gsw label{position:relative;margin:0;cursor:pointer}
 #calc .gsw input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
-.gsw span{display:grid;place-items:center;min-height:40px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#52525b;transition:background .2s,color .2s}
-.gsw input:checked+span{background:#0b0b0b;color:var(--acc)}
-.gsw input:focus-visible+span{outline:3px solid #0b0b0b;outline-offset:2px}
-#calc .cnote{font-size:12.5px;font-weight:500;line-height:1.5;color:#66666d;margin:0}
+.gsw span{display:grid;place-items:center;min-height:40px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c4c4c4;transition:background .2s,color .2s}
+.gsw input:checked+span{background:#fff;color:#0b0b0b}
+.gsw input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+#calc .cnote{font-size:12.5px;font-weight:500;line-height:1.5;color:#b0b0b0;margin:0}
+.cgrid .big,.cgrid .r-empty .big{color:#fff}
+@media(min-width:861px) and (max-width:1120px){#calc select{font-size:14px;padding-left:12px;padding-right:32px;background-position:right 10px center}}
 /* Gift icon on the Claim free session buttons */
 .gift{width:15px;height:15px;flex:none;fill:none!important;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .pb-btn{gap:7px}
@@ -974,9 +976,9 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
             <label><input type="radio" name="c-sex" id="c-f" value="f"><span>Female</span></label>
           </div>
         </div>
-        <div><label for="c-age">Age (years)</label><input id="c-age" type="number" inputmode="numeric" min="16" max="80" step="1" value="28" required aria-describedby="e-age"><p class="err" id="e-age"></p></div>
-        <div><label for="c-h">Height (cm)</label><input id="c-h" type="number" inputmode="decimal" min="130" max="220" step="0.5" value="178" required aria-describedby="e-h"><p class="err" id="e-h"></p></div>
-        <div><label for="c-w">Weight (kg)</label><input id="c-w" type="number" inputmode="decimal" min="35" max="250" step="0.1" value="78" required aria-describedby="e-w"><p class="err" id="e-w"></p></div>
+        <div><label for="c-age">Age (years)</label><input id="c-age" type="number" inputmode="numeric" min="16" max="80" step="1" placeholder="e.g. 28" required aria-describedby="e-age"><p class="err" id="e-age"></p></div>
+        <div><label for="c-h">Height (cm)</label><input id="c-h" type="number" inputmode="decimal" min="130" max="220" step="0.5" placeholder="e.g. 178" required aria-describedby="e-h"><p class="err" id="e-h"></p></div>
+        <div><label for="c-w">Weight (kg)</label><input id="c-w" type="number" inputmode="decimal" min="35" max="250" step="0.1" placeholder="e.g. 78" required aria-describedby="e-w"><p class="err" id="e-w"></p></div>
         <div><label for="c-act">Activity level</label>
           <select id="c-act">
             <option value="1.2">Sedentary (little exercise)</option>
@@ -1310,13 +1312,17 @@ const goals = {
   lose:{f:0.80,p:2.0,t:'Lose fat',d:'about 20% below maintenance for steady fat loss'},
   keep:{f:1,p:1.6,t:'Maintain weight',d:'your estimated maintenance calories'}
 };
-const calcRun = showErr => {
-  let ok = true;
+const calcRun = (showErr, all) => {
+  let ok = true, blank = false;
   for (const [id, eid, lo, hi, msg] of rules) {
     const v = num(id), el = document.getElementById(id), bad = !(v >= lo && v <= hi);
-    if (showErr || !bad) { el.setAttribute('aria-invalid', bad); document.getElementById(eid).textContent = bad ? msg : ''; }
+    const none = el.value === '' && !el.validity.badInput;
+    if (none) blank = true;
+    if (none && !all) { el.removeAttribute('aria-invalid'); document.getElementById(eid).textContent = ''; }
+    else if (showErr || !bad) { el.setAttribute('aria-invalid', bad); document.getElementById(eid).textContent = bad ? msg : ''; }
     if (bad) ok = false;
   }
+  if (blank) { document.getElementById('r-out').hidden = true; document.getElementById('r-empty').hidden = false; }
   if (!ok) return;
   const age = num('c-age'), h = num('c-h'), w = num('c-w');
   const male = document.getElementById('c-m').checked;
@@ -1344,7 +1350,7 @@ const calcRun = showErr => {
   out.hidden = false;
   requestAnimationFrame(() => requestAnimationFrame(() => out.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%')));
 };
-cf.addEventListener('submit', e => { e.preventDefault(); calcRun(true); });
+cf.addEventListener('submit', e => { e.preventDefault(); calcRun(true, true); });
 cf.addEventListener('input', () => calcRun(false));
 cf.addEventListener('change', () => calcRun(true));
 calcRun(false);
