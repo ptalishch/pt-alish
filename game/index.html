@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fitness IQ Game: Can You Beat a Personal Trainer? | PT Alish</title>
+  <meta name="description" content="Free fitness quiz by PT Alish: bust gym myths, compare foods and learn a coaching tip with every answer. Then challenge a friend." />
+  <link rel="canonical" href="https://ptalsh.dk/game/" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PT Alish" />
+  <meta property="og:title" content="Can you beat a Personal Trainer?" />
+  <meta property="og:description" content="Free fitness quiz by PT Alish: bust gym myths, compare foods and learn a coaching tip with every answer. Then challenge a friend." />
+  <meta property="og:url" content="https://ptalsh.dk/game/" />
+  <meta property="og:image" content="https://ptalsh.dk/game/share.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <button class="brand-btn" id="homeLogoBtn" aria-label="Return home">
+        <img class="brand-mark" src="logo.png" alt="PT Alish logo" width="46" height="46" />
+        <div class="brand-text">
+          <span class="brand-title" id="brandTitle">COACH MODE</span>
+          <span class="brand-handle" id="brandHandle">@ptalsh.dk</span>
+        </div>
+      </button>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="openLibraryBtn" title="Coach Cheat Sheet" aria-label="Coach Cheat Sheet">📚</button>
+        <button class="icon-btn" id="muteToggleBtn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="openBrandBtn" title="Customize Brand" aria-label="Customize Brand">⚙️</button>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         VIEW 1: HOME
+         ================================================================ -->
+    <main class="view active" id="viewHome">
+      <button class="challenge-banner hidden" id="challengeBanner">
+        <span>🎯</span>
+        <span id="challengeBannerText">Your friend scored 850 — can you beat them?</span>
+      </button>
+
+      <section class="hero-card">
+        <div class="eyebrow" id="heroEyebrow">⚡ PT-Approved Fit IQ Game</div>
+        <h1 class="hero-title">Can you beat a <span>Personal Trainer?</span></h1>
+        <p class="hero-sub">Bust viral gym myths, clash real food macros, and unlock bite-sized, science-backed coaching tips in under 2 minutes.</p>
+
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <div class="stat-val" id="statLevel">Lv 1</div>
+            <div class="stat-lbl">Fit Rank</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val" id="statStreak">0 🔥</div>
+            <div class="stat-lbl">Day Streak</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val" id="statLearned">0</div>
+            <div class="stat-lbl">Tips Learned</div>
+          </div>
+        </div>
+
+        <div class="xp-bar-wrap">
+          <div class="xp-meta">
+            <span id="xpLabel">0 XP</span>
+            <span id="xpNextLabel">250 XP to Lv 2</span>
+          </div>
+          <div class="xp-track">
+            <div class="xp-fill" id="xpFill"></div>
+          </div>
+        </div>
+      </section>
+
+      <button class="daily-card" id="startDailyBtn">
+        <div class="daily-card-left">
+          <span class="daily-emoji">🏆</span>
+          <div>
+            <div class="daily-title" id="dailyBtnTitle">Daily Fit IQ Blitz</div>
+            <div class="daily-sub" id="dailyBtnSub">10 mixed questions • Same challenge for everyone today</div>
+          </div>
+        </div>
+        <span class="daily-play-badge">PLAY</span>
+      </button>
+
+      <div class="section-label">Pick a Game Mode</div>
+      <div class="mode-grid">
+        <button class="mode-card" data-mode="myths">
+          <div class="mode-left">
+            <div class="mode-icon myths">⚡</div>
+            <div>
+              <div class="mode-name">Myth vs. Fact</div>
+              <div class="mode-desc">Swipe left or right on viral gym claims</div>
+            </div>
+          </div>
+          <span class="mode-best" id="bestMyths">Best: —</span>
+        </button>
+
+        <button class="mode-card" data-mode="macros">
+          <div class="mode-left">
+            <div class="mode-icon macros">🥗</div>
+            <div>
+              <div class="mode-name">Macro &amp; Calorie Clash</div>
+              <div class="mode-desc">Pick the higher-protein or smarter swap</div>
+            </div>
+          </div>
+          <span class="mode-best" id="bestMacros">Best: —</span>
+        </button>
+
+        <button class="mode-card" data-mode="science">
+          <div class="mode-left">
+            <div class="mode-icon science">🧠</div>
+            <div>
+              <div class="mode-name">Form &amp; Science IQ</div>
+              <div class="mode-desc">Training cues, RIR, protein &amp; recovery</div>
+            </div>
+          </div>
+          <span class="mode-best" id="bestScience">Best: —</span>
+        </button>
+      </div>
+
+      <div class="secondary-row">
+        <button class="pill-btn" id="homeLibraryBtn">📚 Cheat Sheet</button>
+        <a class="pill-btn" id="homeWebsiteBtn" href="https://ptalsh.dk" target="_blank" rel="noopener noreferrer">🌐 ptalsh.dk</a>
+      </div>
+    </main>
+
+    <!-- ================================================================
+         VIEW 2: ACTIVE GAME
+         ================================================================ -->
+    <section class="view" id="viewGame" aria-live="polite">
+      <div class="game-hud">
+        <div class="hud-row">
+          <button class="icon-btn" id="quitGameBtn" title="Exit to Home" aria-label="Exit to Home">←</button>
+          <div class="hud-chip" id="hudCounter">1 / 10</div>
+          <div class="hud-chip streak" id="hudStreak">🔥 0</div>
+          <div class="hud-chip score" id="hudScore">0 pts</div>
+        </div>
+        <div class="progress-dots" id="progressDots"></div>
+        <div class="timer-track">
+          <div class="timer-fill" id="timerFill"></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="q-card" id="questionCard">
+          <div class="swipe-stamp fact" id="stampFact">FACT</div>
+          <div class="swipe-stamp myth" id="stampMyth">MYTH</div>
+
+          <div class="q-meta">
+            <span class="cat-badge" id="qCatBadge">🔥 Fat Loss</span>
+            <span class="q-mode-tag" id="qModeTag">MYTH vs FACT</span>
+          </div>
+
+          <div id="qContent"></div>
+        </div>
+
+        <div class="coach-panel" id="coachPanel">
+          <div class="coach-head">
+            <span class="coach-verdict" id="coachVerdict">✓ Spot On!</span>
+            <span class="coach-pts" id="coachPts">+120 pts</span>
+          </div>
+          <span class="coach-stat" id="coachStat">Stat</span>
+          <p class="coach-body" id="coachBody"></p>
+          <div class="coach-action">
+            <strong>Coach's Takeaway</strong>
+            <span id="coachAction"></span>
+          </div>
+          <div class="coach-footer">
+            <button class="pill-btn save-btn" id="bookmarkTipBtn" title="Save Tip">☆ Save</button>
+            <button class="pill-btn primary next-btn" id="nextQuestionBtn">Next Question →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 3: RESULTS & IG SHARE
+         ================================================================ -->
+    <section class="view" id="viewResults">
+      <div class="result-hero">
+        <div class="result-emoji" id="resEmoji">🏆</div>
+        <div class="result-rank" id="resRank">Coach Level</div>
+        <span class="result-badge" id="resBadge">Certified Fit IQ</span>
+        <p class="result-roast" id="resRoast"></p>
+
+        <div class="result-metrics">
+          <div class="stat-pill">
+            <div class="stat-val" id="resScore">0</div>
+            <div class="stat-lbl">Score</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val" id="resAccuracy">0%</div>
+            <div class="stat-lbl">Accuracy</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val" id="resBestStreak">0🔥</div>
+            <div class="stat-lbl">Max Streak</div>
+          </div>
+        </div>
+
+        <div class="emoji-grid" id="resEmojiGrid"></div>
+      </div>
+
+      <div class="share-actions">
+        <button class="pill-btn primary" id="openStoryCardBtn">📸 Create IG Story Score Card (9:16)</button>
+        <div class="secondary-row">
+          <button class="pill-btn" id="copyShareTextBtn">📋 Copy Grid</button>
+          <button class="pill-btn" id="copyChallengeLinkBtn">🔗 Challenge Friend</button>
+        </div>
+      </div>
+
+      <div class="cat-breakdown" id="catBreakdown">
+        <div class="section-label" style="margin:0;">Category Breakdown</div>
+        <div id="catBreakdownList"></div>
+      </div>
+
+      <div class="ig-cta-card">
+        <div class="ig-cta-title" id="resCtaTitle">Want real coaching, zero guesswork?</div>
+        <div class="ig-cta-sub" id="resCtaSub">Follow @ptalsh.dk for daily science-backed tips, form checks &amp; meal ideas.</div>
+        <div class="ig-cta-btns">
+          <a class="pill-btn" id="resIgLink" href="https://www.instagram.com/ptalsh.dk/" target="_blank" rel="noopener noreferrer">Follow on IG</a>
+          <a class="pill-btn primary" id="resSiteLink" href="https://ptalsh.dk" target="_blank" rel="noopener noreferrer">Free first session</a>
+        </div>
+      </div>
+
+      <div class="secondary-row">
+        <button class="pill-btn" id="playAgainBtn">↻ Play Again</button>
+        <button class="pill-btn" id="resultsHomeBtn">⌂ All Modes</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 4: COACH CHEAT SHEET / KNOWLEDGE LIBRARY
+         ================================================================ -->
+    <section class="view" id="viewLibrary">
+      <div class="lib-header">
+        <h2 class="lib-title">Coach Cheat Sheet</h2>
+        <button class="icon-btn" id="closeLibraryBtn" aria-label="Close Cheat Sheet">✕</button>
+      </div>
+
+      <input type="text" class="lib-search" id="libSearch" placeholder="Search protein, squats, sleep, creatine..." />
+
+      <div class="chip-scroll" id="libChips"></div>
+      <div class="lib-list" id="libList"></div>
+    </section>
+
+    <footer class="app-footer">
+      <div>Built for <strong id="footerBrand">PT Alish</strong> • Evidence-based fitness education, not medical advice.</div>
+      <div><a id="footerIgLink" href="https://www.instagram.com/ptalsh.dk/" target="_blank" rel="noopener noreferrer">@ptalsh.dk</a></div>
+    </footer>
+  </div>
+
+  <!-- ================================================================
+       MODAL: INSTAGRAM STORY SCORE CARD (1080 x 1920 PNG)
+       ================================================================ -->
+  <div class="modal-backdrop" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="storyModalTitle">IG Story Score Card</h3>
+        <button class="icon-btn" id="closeStoryModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="story-preview-wrap">
+        <img id="storyPreviewImg" alt="Instagram Story score card preview" />
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-bottom:12px;">
+        Post to your Story, tag <strong id="storyTagHandle">@ptalsh.dk</strong>, and dare your friends to beat your score! If the buttons do nothing, press and hold the picture to save it.
+      </p>
+      <div class="share-actions" style="margin-bottom:0;">
+        <button class="pill-btn primary" id="nativeShareStoryBtn">↗ Share Directly to Story</button>
+        <button class="pill-btn" id="downloadStoryBtn">⬇ Save 9:16 PNG Image</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL: BRAND CUSTOMIZER (FOR PT PREVIEW & QUICK CONFIG)
+       ================================================================ -->
+  <div class="modal-backdrop" id="brandModal" role="dialog" aria-modal="true" aria-labelledby="brandModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="brandModalTitle">Customize Your Brand</h3>
+        <button class="icon-btn" id="closeBrandModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+        Preview your coaching brand live in the game &amp; IG Story card. Copy the config into <code>data.js</code> to make it permanent for all visitors!
+      </p>
+      <div class="form-group">
+        <label for="cfgBrandName">Game / Brand Title</label>
+        <input type="text" id="cfgBrandName" maxlength="24" />
+      </div>
+      <div class="form-group">
+        <label for="cfgTrainerName">Your Name / Business</label>
+        <input type="text" id="cfgTrainerName" maxlength="32" />
+      </div>
+      <div class="form-group">
+        <label for="cfgIgHandle">Instagram Handle</label>
+        <input type="text" id="cfgIgHandle" maxlength="32" placeholder="@ptalsh.dk" />
+      </div>
+      <div class="form-group">
+        <label for="cfgWebsiteUrl">Website URL</label>
+        <input type="url" id="cfgWebsiteUrl" placeholder="https://yourwebsite.com" />
+      </div>
+      <div class="form-group">
+        <label for="cfgCtaLabel">Results Button Label</label>
+        <input type="text" id="cfgCtaLabel" maxlength="32" />
+      </div>
+      <div class="form-group">
+        <label>Accent Color</label>
+        <div class="swatch-row" id="swatchRow"></div>
+      </div>
+      <div class="share-actions" style="margin-top:14px;margin-bottom:0;">
+        <button class="pill-btn primary" id="saveBrandBtn">Save Preview</button>
+        <button class="pill-btn" id="copyConfigBtn">📋 Copy Config for data.js</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
