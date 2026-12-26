@@ -13,7 +13,7 @@ const PT_DEFAULT_CONFIG = {
   ctaLabel: "Free first session",
   ctaUrl: "https://wa.me/4571611301?text=Hi%20Alish!%20I%20played%20your%20fitness%20game%20and%20would%20like%20to%20try%20the%20free%20first%20session.",
   accentColor: "#f4f4f2", // PT Alish black and white
-  tagline: "Can you beat a Personal Trainer?",
+  tagline: "Think you know fitness? Prove it.",
   showBrandEditor: false, // hides the gear icon for players
   questionsPerRound: 10,
   secondsPerQuestion: 20,
