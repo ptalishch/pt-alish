@@ -28,7 +28,6 @@
   let timerInterval = null;
   let storyBlob = null;
   let storyDataUrl = null;
-  let libFilter = "all";
   let lastRound = null;
   let session = null;
 
@@ -730,7 +729,7 @@
     const idx = state.bookmarkedIds.indexOf(id);
     if (idx === -1) {
       state.bookmarkedIds.push(id);
-      showToast("Saved to your Cheat Sheet ★");
+      showToast("Saved ★");
     } else {
       state.bookmarkedIds.splice(idx, 1);
       showToast("Removed from saved tips");
@@ -1049,34 +1048,19 @@
      KNOWLEDGE LIBRARY
      -------------------------------------------------------------------------- */
   function renderLibrary() {
-    const chipsWrap = document.getElementById("libChips");
-    const chipDefs = [
-      { id: "all", label: `All (${knowledgeLib.length})` },
-      { id: "saved", label: `★ Saved (${state.bookmarkedIds.length})` },
-      ...Object.entries(CATEGORIES).map(([k, v]) => ({ id: k, label: `${v.icon} ${v.label}` })),
-    ];
-    chipsWrap.innerHTML = chipDefs
-      .map(c => `<button class="filter-chip ${libFilter === c.id ? "active" : ""}" data-filter="${c.id}">${c.label}</button>`)
-      .join("");
-
-    chipsWrap.querySelectorAll(".filter-chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        libFilter = btn.dataset.filter;
-        renderLibrary();
-      });
-    });
-
-    const query = (document.getElementById("libSearch").value || "").trim().toLowerCase();
+    const search = document.getElementById("libSearch");
+    const hasSaved = state.bookmarkedIds.length > 0;
+    search.style.display = hasSaved ? "" : "none";
+    const query = hasSaved ? search.value.trim().toLowerCase() : "";
     const filtered = knowledgeLib.filter(item => {
-      if (libFilter === "saved" && !state.bookmarkedIds.includes(item.id)) return false;
-      if (libFilter !== "all" && libFilter !== "saved" && item.category !== libFilter) return false;
+      if (!state.bookmarkedIds.includes(item.id)) return false;
       if (!query) return true;
       return `${item.title} ${item.badge} ${item.explanation} ${item.action}`.toLowerCase().includes(query);
     });
 
     const list = document.getElementById("libList");
     if (!filtered.length) {
-      list.innerHTML = `<div class="empty-state">${libFilter === "saved" ? "No saved tips yet! Tap ☆ Save during a quiz to build your personal cheat sheet." : "No tips match your search."}</div>`;
+      list.innerHTML = `<div class="empty-state">${hasSaved ? "No saved tips match your search." : "Nothing saved yet. Tap ☆ Save after a question to keep the tip here."}</div>`;
       return;
     }
 

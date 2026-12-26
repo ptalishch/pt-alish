@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <canvas id="confettiCanvas"></canvas>
@@ -37,7 +37,7 @@
       </button>
 
       <div class="topbar-actions">
-        <button class="icon-btn" id="openLibraryBtn" title="Coach Cheat Sheet" aria-label="Coach Cheat Sheet">📚</button>
+        <button class="icon-btn" id="openLibraryBtn" title="Saved tips" aria-label="Saved tips">⭐</button>
         <button class="icon-btn" id="muteToggleBtn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
         <button class="icon-btn" id="openBrandBtn" title="Customize Brand" aria-label="Customize Brand">⚙️</button>
       </div>
@@ -131,7 +131,7 @@
       </div>
 
       <div class="secondary-row">
-        <button class="pill-btn" id="homeLibraryBtn">📚 Cheat Sheet</button>
+        <button class="pill-btn" id="homeLibraryBtn">⭐ Saved</button>
         <a class="pill-btn" id="homeWebsiteBtn" href="https://ptalsh.dk" target="_blank" rel="noopener noreferrer">🌐 ptalsh.dk</a>
       </div>
 
@@ -256,17 +256,16 @@
     </section>
 
     <!-- ================================================================
-         VIEW 4: COACH CHEAT SHEET / KNOWLEDGE LIBRARY
+         VIEW 4: SAVED TIPS
          ================================================================ -->
     <section class="view" id="viewLibrary">
       <div class="lib-header">
-        <h2 class="lib-title">Coach Cheat Sheet</h2>
-        <button class="icon-btn" id="closeLibraryBtn" aria-label="Close Cheat Sheet">✕</button>
+        <h2 class="lib-title">Saved</h2>
+        <button class="icon-btn" id="closeLibraryBtn" aria-label="Close saved tips">✕</button>
       </div>
 
-      <input type="text" class="lib-search" id="libSearch" placeholder="Search protein, squats, sleep, creatine..." />
+      <input type="text" class="lib-search" id="libSearch" placeholder="Search your saved tips..." aria-label="Search your saved tips" />
 
-      <div class="chip-scroll" id="libChips"></div>
       <div class="lib-list" id="libList"></div>
     </section>
 
@@ -343,7 +342,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="data.js?v=2"></script>
-  <script src="app.js?v=4"></script>
+  <script src="data.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
