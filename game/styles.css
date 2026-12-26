@@ -1578,14 +1578,16 @@ body::before {
 .about-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 14px;
-  padding: 16px;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
   background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
-.about-top { display: flex; align-items: center; gap: 14px; }
+.about-top { display: flex; align-items: center; gap: 10px; }
 .about-top img { border-radius: 50%; flex-shrink: 0; }
-.about-name { font-family: var(--font-display); font-stretch: 78%; font-size: 20px; font-weight: 900; }
-.about-sub { font-size: 13.5px; color: var(--text-muted); }
+.about-name { font-family: var(--font-display); font-stretch: 78%; font-size: 15px; font-weight: 800; line-height: 1.2; }
+.about-sub { font-size: 12px; color: var(--text-muted); line-height: 1.35; }
+.about-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.about-btns .pill-btn { min-height: 40px; padding: 8px 6px; font-size: 12.5px; }

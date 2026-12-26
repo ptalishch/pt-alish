@@ -302,7 +302,7 @@
     document.getElementById("footerIgLink").textContent = handle;
     document.getElementById("footerIgLink").href = igUrl;
     document.getElementById("homeIgBtn").href = igUrl;
-    document.getElementById("homeIgBtn").textContent = `Follow ${handle} on Instagram`;
+    document.getElementById("homeIgBtn").textContent = `Follow ${handle}`;
     document.getElementById("homeWaBtn").href = config.ctaUrl;
     document.getElementById("homeWebsiteBtn").href = config.websiteUrl || "#";
     document.getElementById("resIgLink").href = igUrl;
