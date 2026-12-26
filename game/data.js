@@ -5,7 +5,7 @@
    ============================================================================ */
 
 const PT_DEFAULT_CONFIG = {
-  brandName: "COACH MODE",
+  brandName: "FIT GAME BY ALSH",
   trainerName: "PT Alish",
   igHandle: "@ptalsh.dk",
   websiteUrl: "https://ptalsh.dk",

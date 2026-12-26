@@ -1572,3 +1572,19 @@ body::before {
   .food-emoji { font-size: 36px; }
   .ig-cta-btns { grid-template-columns: 1fr; }
 }
+
+/* About the coach (home) */
+.about-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+.about-top { display: flex; align-items: center; gap: 14px; }
+.about-top img { border-radius: 50%; flex-shrink: 0; }
+.about-name { font-family: var(--font-display); font-stretch: 78%; font-size: 20px; font-weight: 900; }
+.about-sub { font-size: 13.5px; color: var(--text-muted); }
