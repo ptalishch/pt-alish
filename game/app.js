@@ -331,12 +331,11 @@
     document.getElementById("xpNextLabel").textContent = `${info.needForNext - info.intoLevel} XP to Lv ${info.level + 1}`;
     document.getElementById("xpFill").style.width = `${Math.round((info.intoLevel / info.needForNext) * 100)}%`;
 
-    const dayNum = getDailyNumber();
     const playedToday = state.lastDailyDate === getTodayKey();
-    document.getElementById("dailyBtnTitle").textContent = `Daily Fit IQ #${dayNum}`;
+    document.getElementById("dailyBtnTitle").textContent = "Today's Challenge";
     document.getElementById("dailyBtnSub").textContent = playedToday
-      ? `Played today! Best: ${state.bestScores.daily} pts • Replay for fun`
-      : "10 mixed questions • Same challenge for everyone today";
+      ? `Done for today! Best score: ${state.bestScores.daily}. Play again?`
+      : "10 quick questions. Can you get them all right?";
 
     document.getElementById("bestMyths").textContent = state.bestScores.myths ? `Best: ${state.bestScores.myths}` : "Best: —";
     document.getElementById("bestMacros").textContent = state.bestScores.macros ? `Best: ${state.bestScores.macros}` : "Best: —";
@@ -348,7 +347,7 @@
     const chMode = params.get("mode") || "daily";
     const banner = document.getElementById("challengeBanner");
     if (!Number.isNaN(chScore) && chScore > 0) {
-      const modeName = { daily: "Daily Blitz", myths: "Myth vs. Fact", macros: "Macro Clash", science: "Science IQ" }[chMode] || "Fit IQ";
+      const modeName = { daily: "Today's Challenge", myths: "Myth vs. Fact", macros: "Macro Clash", science: "Science IQ" }[chMode] || "Fit IQ";
       document.getElementById("challengeBannerText").textContent = `A friend scored ${chScore} pts on ${modeName}. Tap to beat them!`;
       banner.onclick = () => startGame(["daily", "myths", "macros", "science"].includes(chMode) ? chMode : "daily");
       banner.classList.remove("hidden");
