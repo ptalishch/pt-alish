@@ -29,5 +29,6 @@ window.JOURNAL_POSTS = [
     cover: 'img/weight-gain-vs-muscle-gain.jpg' },
   { slug: 'how-muscle-growth-works', title: 'How Does Muscle Growth Actually Work?', category: 'Training Science', minutes: 7, date: '2026-12-13', published: true,
     excerpt: 'From muscle protein synthesis to mechanical tension: the science of hypertrophy explained simply, with what it means for your training.',
-    cover: 'img/how-muscle-growth-works.jpg' }
+    cover: 'img/how-muscle-growth-works.jpg' },
+  { title: 'New to the Gym? Your First 4 Weeks, Step by Step', category: 'Fitness Fundamentals' }
 ];
