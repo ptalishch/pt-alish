@@ -32,7 +32,7 @@
   let session = null;
 
   const logoImg = new Image();
-  logoImg.src = "logo.png";
+  logoImg.src = "logo.png?v=2";
 
   const knowledgeLib = getKnowledgeLibrary();
 
