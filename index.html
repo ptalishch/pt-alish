@@ -752,9 +752,16 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
 
 
 /* Training in action (Instagram, click to load) */
-.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-@media(max-width:1020px){.igrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.igrid{grid-template-columns:1fr}}
+.igwrap{position:relative}
+.igrid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 8px;scrollbar-width:none}
+.igrid::-webkit-scrollbar{display:none}
+.igrid>.igc{flex:0 0 min(380px,82%);scroll-snap-align:start}
+.ig-nav{position:absolute;top:calc(50% - 40px);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid #3a3a3a;background:rgba(11,11,11,.85);color:#fff;display:grid;place-items:center;cursor:pointer;transition:border-color .2s,opacity .2s}
+.ig-nav:hover{border-color:#FFE680;color:#FFE680}
+.ig-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ig-prev{left:-14px}.ig-next{right:-14px}
+.ig-nav[disabled]{opacity:0;pointer-events:none}
+@media(max-width:560px){.ig-nav{width:40px;height:40px}.ig-prev{left:-6px}.ig-next{right:-6px}}
 .igc{margin:0;display:flex;flex-direction:column;gap:10px}
 .ig-load{aspect-ratio:4/5;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:18px;border:1px solid #2a2a2a;background:radial-gradient(circle at 50% 35%,#242424,#111 70%);color:#fff;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
 .ig-load:hover{border-color:#FFE680;transform:translateY(-3px)}
@@ -1331,37 +1338,41 @@ all();
     <div class="head">
       <div>
         <span class="kicker">From my Instagram</span>
-        <h2>Training in action</h2>
+        <h2>My training</h2>
       </div>
-      <p class="lead">Real sessions and workouts from <a class="ig-h" href="https://www.instagram.com/ptalsh.dk/" target="_blank" rel="noopener">@ptalsh.dk</a>. See how I coach before you book.</p>
+      <p class="lead">My own workouts from <a class="ig-h" href="https://www.instagram.com/ptalsh.dk/" target="_blank" rel="noopener">@ptalsh.dk</a>. See how I train before you train with me.</p>
     </div>
-    <div class="igrid">
+    <div class="igwrap">
+    <button type="button" class="ig-nav ig-prev" aria-label="Previous workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="igrid" id="igtrack" tabindex="0" aria-label="My workouts, swipe to see more">
       <figure class="igc rv">
-        <button type="button" class="ig-load" data-embed="https://www.instagram.com/p/DhIPruFiO4P/embed/" aria-label="Load Instagram post 1">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M20 16.5v15l12-7.5z"/></svg><b>Training post 1</b><small>Tap to load from Instagram</small>
+        <button type="button" class="ig-load" data-embed="https://www.instagram.com/p/DhIPruFiO4P/embed/" aria-label="Load my workout 1 from Instagram">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M20 16.5v15l12-7.5z"/></svg><b>My workout 1</b><small>Tap to load from Instagram</small>
         </button>
         <figcaption><a href="https://www.instagram.com/p/DhIPruFiO4P/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Open on Instagram</a></figcaption>
       </figure>
       <figure class="igc rv">
-        <button type="button" class="ig-load" data-embed="https://www.instagram.com/p/DhqfJeCCBUV/embed/" aria-label="Load Instagram post 2">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M20 16.5v15l12-7.5z"/></svg><b>Training post 2</b><small>Tap to load from Instagram</small>
+        <button type="button" class="ig-load" data-embed="https://www.instagram.com/p/DhqfJeCCBUV/embed/" aria-label="Load my workout 2 from Instagram">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M20 16.5v15l12-7.5z"/></svg><b>My workout 2</b><small>Tap to load from Instagram</small>
         </button>
         <figcaption><a href="https://www.instagram.com/p/DhqfJeCCBUV/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Open on Instagram</a></figcaption>
       </figure>
       <figure class="igc rv">
-        <button type="button" class="ig-load" data-embed="https://www.instagram.com/reel/DhPcvTqoLKh/embed/" aria-label="Load Instagram reel 3">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M20 16.5v15l12-7.5z"/></svg><b>Training reel 3</b><small>Tap to load from Instagram</small>
+        <button type="button" class="ig-load" data-embed="https://www.instagram.com/reel/DhPcvTqoLKh/embed/" aria-label="Load my workout 3 from Instagram">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M20 16.5v15l12-7.5z"/></svg><b>My workout 3</b><small>Tap to load from Instagram</small>
         </button>
         <figcaption><a href="https://www.instagram.com/reel/DhPcvTqoLKh/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Open on Instagram</a></figcaption>
       </figure>
       <figure class="igc rv">
-        <button type="button" class="ig-load" data-embed="https://www.instagram.com/reel/DhOGfK9oiMt/embed/" aria-label="Load Instagram reel 4">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M20 16.5v15l12-7.5z"/></svg><b>Training reel 4</b><small>Tap to load from Instagram</small>
+        <button type="button" class="ig-load" data-embed="https://www.instagram.com/reel/DhOGfK9oiMt/embed/" aria-label="Load my workout 4 from Instagram">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M20 16.5v15l12-7.5z"/></svg><b>My workout 4</b><small>Tap to load from Instagram</small>
         </button>
         <figcaption><a href="https://www.instagram.com/reel/DhOGfK9oiMt/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Open on Instagram</a></figcaption>
       </figure>
     </div>
-    <p class="ig-note">Videos load from Instagram only when you tap them, so Instagram doesn't see your visit until then.</p>
+    <button type="button" class="ig-nav ig-next" aria-label="Next workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="ig-note">Swipe or use the arrows. Videos load from Instagram only when you tap them, so Instagram doesn't see your visit until then.</p>
   </div>
 </section>
 
@@ -1614,6 +1625,18 @@ document.querySelectorAll('.ig-load').forEach(b => b.addEventListener('click', (
   b.replaceWith(f);
 }));
 
+// Workout slider arrows
+{
+  const tr = document.getElementById('igtrack');
+  if (tr) {
+    const pv = document.querySelector('.ig-prev'), nx = document.querySelector('.ig-next');
+    const step = () => (tr.querySelector('.igc')?.getBoundingClientRect().width || 300) + 18;
+    const upd = () => { pv.disabled = tr.scrollLeft < 8; nx.disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 8; };
+    pv.addEventListener('click', () => tr.scrollBy({left: -step()}));
+    nx.addEventListener('click', () => tr.scrollBy({left: step()}));
+    tr.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd();
+  }
+}
 // Active nav scroll spy
 const navLinks = [...document.querySelectorAll('#menu a[href^="#"]')];
 const navSecs = navLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
