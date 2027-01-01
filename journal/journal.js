@@ -32,6 +32,7 @@
       list.innerHTML = pubs.length ? pubs.map(card).join('') : `<p class="empty">No published articles match yet${soons.length ? ', but some are coming soon below' : ''}.</p>`;
       count.textContent = `${pubs.length} article${pubs.length === 1 ? '' : 's'}`;
       soon.innerHTML = soons.map(p => `<li><small>${esc(p.category)} · Coming soon</small><b>${esc(p.title)}</b>${p.requestedBy ? `<em class="req">Suggested by: <strong>${esc(p.requestedBy)}</strong></em>` : ''}</li>`).join('') || '<li class="empty">Nothing else in this category yet.</li>';
+      if (!SOON.length) soon.closest('section').hidden = true;   // nothing planned: hide "Coming soon"
       reveal(document);
     };
     chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.cat; chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); render(); });
