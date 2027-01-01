@@ -274,6 +274,11 @@ nav .nav-cta:hover svg{fill:var(--wa-d)}
 }
 .hero .from small{font-size:15px;font-weight:500;color:var(--mute)}
 .hero .lead{margin-block:16px 28px}
+.hero .langs{display:flex;align-items:center;gap:9px;margin:14px 0 0;font-size:15px;color:#cfcfcc}
+.hero .langs b{color:#fff;font-weight:700}
+.hero .langs svg{width:18px;height:18px;flex:none;fill:none;stroke:#FFE680;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hero .langs + .langs{margin-top:8px}
+.hero .langs + .lead{margin-top:12px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero-art{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--surface);aspect-ratio:4/3.4}
 .hero-art img{width:100%;height:100%;object-fit:cover;object-position:62% 35%;filter:grayscale(1) contrast(1.06)}
@@ -919,7 +924,7 @@ all();
     <a class="btn fin-btn wa" data-msg="Hey Alish! I'd love to try a free personal training session. How can I get started?" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Claim your free session</a>
     <div class="fin-ways" aria-label="Other ways to reach me">
       <a class="way" id="ig" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><b>Instagram</b><small id="ig-h"></small></span></a>
-      <a class="way" id="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg><span><b>Email</b><small id="mail-t"></small></span></a>
+      <a class="way" id="mail" href="mailto:ptalishch@gmail.com?subject=Personal%20training%20enquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg><span><b>Email</b><small id="mail-t">ptalishch@gmail.com</small></span></a>
     </div>
   </div>
 </section>
@@ -932,6 +937,7 @@ all();
       <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.2 12 3l9.5 8.2"/><path d="M4.8 9.4V21h14.4V9.4"/><path d="M6.6 15.6h10.8"/><path d="M8.7 12.6v6M15.3 12.6v6"/></svg>Website</a>
       <a href="../journal/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.8v13.4c4-.3 7 .2 9 1.8 2-1.6 5-2.1 9-1.8V4.8c-4-.3-7 .2-9 1.7Z"/><path d="M12 6.5V20"/></svg>Fitness Journal</a>
       <a href="../clients/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg>Clients</a>
+      <a href="mailto:ptalishch@gmail.com?subject=Personal%20training%20enquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg>Email</a>
       <a href="../journal/privacy/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Privacy</a>
       <a class="wa" data-msg="Hi Alish, I have a question about personal training." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span class="wag">WhatsApp</span></a>
     </span>
@@ -957,7 +963,7 @@ all();
   </div>
 </div>
 
-<script src="../journal/posts.js?v=20261224"></script>
+<script src="../journal/posts.js?v=20261227b"></script>
 <script>
 {
 const WA = '4571611301';
