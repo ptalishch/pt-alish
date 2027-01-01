@@ -646,6 +646,23 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
 /* Phone menu fix: a blurred header traps the fixed full-screen menu inside the header, so turn the blur off on phones */
 @media(max-width:760px){header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0b0b0b!important}}
 
+
+/* Training in action (Instagram, click to load) */
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1020px){.igrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.igrid{grid-template-columns:1fr}}
+.igc{margin:0;display:flex;flex-direction:column;gap:10px}
+.ig-load{aspect-ratio:4/5;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:18px;border:1px solid #2a2a2a;background:radial-gradient(circle at 50% 35%,#242424,#111 70%);color:#fff;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+.ig-load:hover{border-color:#FFE680;transform:translateY(-3px)}
+.ig-load svg{width:58px;height:58px;fill:none;stroke:#FFE680;stroke-width:1.8;stroke-linejoin:round}
+.ig-load b{font-size:16px;font-weight:800;margin-top:6px}
+.ig-load small{font-size:13px;color:#a8a8a4}
+.igc iframe{width:100%;min-height:620px;border:0;border-radius:18px;background:#fff}
+.igc figcaption a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#fff;text-decoration:none}
+.igc figcaption a:hover{color:#FFE680}
+.igc figcaption svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ig-h{color:#FFE680}
+.ig-note{margin-top:18px;font-size:13px;color:#8a8a86}
 /* ===== LIGHT YELLOW ACCENT (24 Dec). To undo, delete this whole block. ===== */
 :root{--acc:#FFE680}
 ::selection{background:var(--acc);color:#0b0b0b}
@@ -1033,6 +1050,14 @@ cf.addEventListener('input', () => calcRun(false));
 cf.addEventListener('change', () => calcRun(true));
 calcRun(false);
 }
+
+// Instagram embeds load only on tap
+document.querySelectorAll('.ig-load').forEach(b => b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = b.dataset.embed; f.title = b.getAttribute('aria-label').replace('Load ', ''); f.loading = 'lazy';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.setAttribute('allowfullscreen', '');
+  b.replaceWith(f);
+}));
 
 // Active nav scroll spy
 const navLinks = [...document.querySelectorAll('#menu a[href^="#"]')];

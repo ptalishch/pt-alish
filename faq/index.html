@@ -646,6 +646,23 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
 /* Phone menu fix: a blurred header traps the fixed full-screen menu inside the header, so turn the blur off on phones */
 @media(max-width:760px){header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0b0b0b!important}}
 
+
+/* Training in action (Instagram, click to load) */
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1020px){.igrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.igrid{grid-template-columns:1fr}}
+.igc{margin:0;display:flex;flex-direction:column;gap:10px}
+.ig-load{aspect-ratio:4/5;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:18px;border:1px solid #2a2a2a;background:radial-gradient(circle at 50% 35%,#242424,#111 70%);color:#fff;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+.ig-load:hover{border-color:#FFE680;transform:translateY(-3px)}
+.ig-load svg{width:58px;height:58px;fill:none;stroke:#FFE680;stroke-width:1.8;stroke-linejoin:round}
+.ig-load b{font-size:16px;font-weight:800;margin-top:6px}
+.ig-load small{font-size:13px;color:#a8a8a4}
+.igc iframe{width:100%;min-height:620px;border:0;border-radius:18px;background:#fff}
+.igc figcaption a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#fff;text-decoration:none}
+.igc figcaption a:hover{color:#FFE680}
+.igc figcaption svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ig-h{color:#FFE680}
+.ig-note{margin-top:18px;font-size:13px;color:#8a8a86}
 /* ===== LIGHT YELLOW ACCENT (24 Dec). To undo, delete this whole block. ===== */
 :root{--acc:#FFE680}
 ::selection{background:var(--acc);color:#0b0b0b}
@@ -748,7 +765,7 @@ footer .f-links svg.wa{fill:var(--wa);stroke:none}
       <details><summary>Can I cancel or reschedule a session?</summary><p><span class="wagw">Yes, you can reschedule a session. Just send me a message on <span class="wag">WhatsApp</span> as early as possible and we'll find a new time that suits you.</span></p></details>
       <details><summary>Do you provide nutrition plans?</summary><p>Yes! I provide practical nutrition guidance and daily calorie/macro targets to support your fitness goals and training progress.</p></details>
       <details><summary>Which languages do you coach in?</summary><p>I coach in English, Nepali, Hindi and Portuguese, both in person in Copenhagen and online.</p></details>
-      <details><summary>Where do you train?</summary><p><span class="wagw">I train clients in person at <b>Sporting Health Club</b> in Copenhagen. Please note that gym entry is not included in session prices. Message me on <span class="wag">WhatsApp</span> and I'll help you get set up.</span></p></details>
+      <details><summary>Where do you train?</summary><p><span class="wagw">I train clients in person at any <b>Sporting Health Club</b> gym in the Copenhagen area, so pick the one closest to you. Please note that gym entry is not included in session prices. Message me on <span class="wag">WhatsApp</span> and I'll help you get set up.</span></p></details>
       <details><summary>How long are sessions?</summary><p>Each personal training session lasts 60 minutes.</p></details>
       <details><summary>Can I train online?</summary><p><span class="wagw">Yes! I offer online coaching with personalised workout programmes, private Google Sheet tracking, weekly check-ins and direct <span class="wag">WhatsApp</span> support.</span></p></details>
     </div>
@@ -957,6 +974,14 @@ cf.addEventListener('input', () => calcRun(false));
 cf.addEventListener('change', () => calcRun(true));
 calcRun(false);
 }
+
+// Instagram embeds load only on tap
+document.querySelectorAll('.ig-load').forEach(b => b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = b.dataset.embed; f.title = b.getAttribute('aria-label').replace('Load ', ''); f.loading = 'lazy';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.setAttribute('allowfullscreen', '');
+  b.replaceWith(f);
+}));
 
 // Active nav scroll spy
 const navLinks = [...document.querySelectorAll('#menu a[href^="#"]')];
